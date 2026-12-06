@@ -8,8 +8,8 @@ const baraja = (a) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--)
 const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ---- Progreso guardado (si el navegador no deja, todo sigue funcionando) ----
-function guardar() { try { localStorage.setItem("gabi-lectura", JSON.stringify({ h: [...G.hechas], s: G.sel, r: G.resp })); } catch (e) {} }
-function cargar() { try { const d = JSON.parse(localStorage.getItem("gabi-lectura") || "null"); if (d) { d.h.forEach((x) => G.hechas.add(x)); Object.assign(G.sel, d.s); G.resp = d.r || []; } } catch (e) {} }
+function guardar() { try { localStorage.setItem("gaby-lectura", JSON.stringify({ h: [...G.hechas], s: G.sel, r: G.resp })); } catch (e) {} }
+function cargar() { try { const d = JSON.parse(localStorage.getItem("gaby-lectura") || "null"); if (d) { d.h.forEach((x) => G.hechas.add(x)); Object.assign(G.sel, d.s); G.resp = d.r || []; } } catch (e) {} }
 G.listo = (id) => { G.hechas.add(id); guardar(); };
 G.guardar = guardar;
 

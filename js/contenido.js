@@ -1,5 +1,5 @@
 // Todos los textos viven aquí. Cámbialos sin tocar el resto.
-const NOMBRE = "Gabi";
+const NOMBRE = "Gaby";
 const FIRMA = ""; // Si quieres firmar, escribe aquí algo como "De parte de ..."
 
 const PLANETAS = {
