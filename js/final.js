@@ -11,18 +11,37 @@ G.escenas.final = { titulo: "Predicción", montar(c) {
     '<p class="sub centro" id="f-guia">Abre los tres sobres.</p><div class="sobres" id="sobres"></div>' +
     '<div id="f-cierre" hidden><p class="firma centro">Feliz Navidad, ' + NOMBRE + ".</p>" + (FIRMA ? '<p class="sub centro">' + FIRMA + "</p>" : "") +
     '<p class="sub centro">Cuéntame qué planeta te salió y si estás de acuerdo.</p>' +
-    '<div class="centro"><button class="btn" id="f-comp">' + ic("share") + ' Compartir mi lectura</button><button class="btn sec" id="f-vm">' + ic("compass") + " Volver al mapa</button></div></div>";
+    '<div class="centro"><button class="btn" id="f-comp">' + ic("share") + ' Compartir mi lectura</button><button class="btn sec" id="f-tj">' + ic("download") + ' Guardar mi tarjeta</button><button class="btn sec" id="f-vm">' + ic("compass") + " Volver al mapa</button></div></div>";
   let abiertos = 0;
   elegidas.forEach((t, k) => {
     const s = el("button", "sobre", '<span class="solapa"></span><span class="papel"><i></i>' + t + '</span><span class="sello">' + ic("star") + "</span>");
     s.setAttribute("aria-label", "Sobre " + (k + 1));
     s.addEventListener("click", () => {
       if (s.classList.contains("abierto")) return; s.classList.add("abierto"); abiertos++; G.sfx.magia(); G.chispasEn(s, 12);
-      if (abiertos === 3) { $("#f-guia").hidden = true; $("#f-cierre").hidden = false; G.lluvia(40); $("#f-cierre").scrollIntoView({ behavior: "smooth", block: "center" }); }
+      if (abiertos === 3) { G.premio("completa"); $("#f-guia").hidden = true; $("#f-cierre").hidden = false; G.lluvia(40); $("#f-cierre").scrollIntoView({ behavior: "smooth", block: "center" }); }
     });
     $("#sobres").appendChild(s);
   });
   $("#f-vm").addEventListener("click", () => G.ir("mapa"));
+  // Tarjeta para guardar: una imagen con su planeta, su carta y su perfil.
+  $("#f-tj").addEventListener("click", () => {
+    const W = 900, H = 1200, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d");
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#150a38"); g.addColorStop(0.6, "#3b1d7a"); g.addColorStop(1, "#7a3f9e"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    let sd = 7; const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 110; i++) { x.globalAlpha = 0.3 + rnd() * 0.6; x.fillStyle = "#fff"; x.beginPath(); x.arc(rnd() * W, rnd() * H, 1 + rnd() * 2.4, 0, 7); x.fill(); } x.globalAlpha = 1;
+    x.strokeStyle = "#ffe08a"; x.lineWidth = 4; x.strokeRect(36, 36, W - 72, H - 72);
+    x.textAlign = "center"; x.fillStyle = "#d8c8ff"; x.font = "700 30px Nunito, sans-serif"; x.fillText("LECTURA CÓSMICA DE NAVIDAD", W / 2, 150);
+    x.fillStyle = "#ffe08a"; x.font = "italic 600 120px Fraunces, Georgia, serif"; x.fillText(NOMBRE, W / 2, 290);
+    const fila = (t, v, y) => { x.fillStyle = "#d8c8ff"; x.font = "700 28px Nunito, sans-serif"; x.fillText(t, W / 2, y); x.fillStyle = "#fff"; x.font = "italic 600 54px Fraunces, Georgia, serif"; x.fillText(v, W / 2, y + 62); };
+    fila("TU PLANETA", G.sel.planeta || "—", 450); fila("TU CARTA DEL PRESENTE", G.sel.carta || "—", 630); fila("TU PERFIL", G.sel.perfil || "—", 810); fila("TU CONSTELACIÓN", "Cáncer", 990);
+    x.fillStyle = "#ff9ccf"; x.font = "italic 600 44px Fraunces, Georgia, serif"; x.fillText("Feliz Navidad, " + NOMBRE, W / 2, 1120);
+    cv.toBlob(async (blob) => {
+      if (!blob) { G.aviso("No pude crear la imagen."); return; }
+      const f = new File([blob], "mi-lectura-cosmica.png", { type: "image/png" });
+      try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } } catch (er) { if (er && er.name === "AbortError") return; }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "mi-lectura-cosmica.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); G.aviso("Tarjeta guardada");
+    });
+  });
   $("#f-comp").addEventListener("click", async () => {
     const r = G.resp.map(([a, b]) => a + ": " + b).join("\n");
     const texto = "Mi lectura cósmica\nPlaneta: " + (G.sel.planeta || "-") + "\nCarta del presente: " + (G.sel.carta || "-") + "\nPerfil: " + (G.sel.perfil || "-") + (r ? "\n\n" + r : "");

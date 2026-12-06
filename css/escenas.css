@@ -139,7 +139,7 @@
 .arbol{position:relative;width:min(320px,100%);margin:.8rem auto;aspect-ratio:300/340;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#4a2a86,#1a0d3d);border:1px solid var(--borde);touch-action:none}
 .arbol svg{position:absolute;inset:0;width:100%;height:100%}
 .cima{fill:#8d7bb5;transition:fill .6s}
-.encendido .cima{fill:var(--oro);filter:drop-shadow(0 0 10px #ffd36e)}
+.encendido .cima{fill:var(--est,var(--oro));filter:drop-shadow(0 0 10px #ffd36e)}
 .encendido .guirnalda{stroke-width:5;animation:tit .7s infinite alternate}
 .bola{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;box-shadow:0 3px 5px #0006;animation:cuelga .8s ease-out}
 @keyframes cuelga{from{translate:0 -34px;opacity:0}35%{rotate:20deg}}

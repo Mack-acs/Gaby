@@ -15,7 +15,7 @@ const _I = {
   cup: '<path d="M8 21h28v9a10 10 0 0 1-10 10h-8A10 10 0 0 1 8 30Z"/><path d="M36 24h3a4 4 0 0 1 0 9h-4M16 6c-2 3 2 4 0 7M24 6c-2 3 2 4 0 7M32 6c-2 3 2 4 0 7"/>',
   lighthouse: '<path d="M18 42l3-24h6l3 24ZM19 18l1-6h8l1 6ZM21 12V9h6v3M10 42h28"/><path d="M4 14h9M35 14h9M8 6l6 4M40 6l-6 4"/>',
   octopus: '<path d="M11 28C7 14 15 6 24 6s17 8 13 22M11 28c0 6-2 8-5 10M18 31c0 6-1 9-3 11M24 32v10M30 31c0 6 1 9 3 11M37 28c0 6 2 8 5 10"/><circle cx="18" cy="21" r="1.7" fill="currentColor"/><circle cx="30" cy="21" r="1.7" fill="currentColor"/>',
-  dino: '<path d="M3 40c5-1 8-4 10-8 2-4 6-6 12-6 4 0 7-2 7-7V13c0-4 3-7 7-7 3 0 5 2 5 4s-2 4-5 4h-2"/><path d="M13 32v10M22 33v9M31 29v13"/><circle cx="40" cy="10" r="1.2" fill="currentColor"/>',
+  dragon: '<ellipse cx="22" cy="32" rx="13" ry="7.5"/><path d="M33 28c5-3 6-8 5-12"/><path d="M33 15c0-4 3-7 7-7 3 0 5 2 5 4l-2 3c-1 3-4 4-7 4-2 0-3-1-3-4Z"/><path d="M36 8l-1-4M40 7l2-4"/><path d="M10 33C4 33 3 27 6 25"/><path d="M15 26L9 10l8 5 3-6 4 7 4-4-1 11"/><path d="M16 38v5M28 38v5"/><circle cx="41" cy="12" r="1.2" fill="currentColor"/>',
   wings: '<path d="M24 24C14 5 4 8 6 18c1 6 10 8 18 6ZM24 24C34 5 44 8 42 18c-1 6-10 8-18 6Z"/><path d="M24 27C14 28 8 35 12 41c5 2 11-6 12-14ZM24 27c10 1 16 8 12 14-5 2-11-6-12-14Z"/>',
   eye: '<path d="M3 24C10 12 38 12 45 24 38 36 10 36 3 24Z"/><circle cx="24" cy="24" r="6"/><path d="M24 4v4M10 8l3 3M38 8l-3 3"/>',
   book: '<path d="M5 9c7-2 14-1 19 4 5-5 12-6 19-4v29c-7-2-14-1-19 4-5-5-12-6-19-4Z"/><path d="M24 13v29"/>',
@@ -32,7 +32,24 @@ const _I = {
   off: '<path d="M6 19h8l10-8v26l-10-8H6ZM32 18l11 12M43 18L32 30"/>',
   compass: '<circle cx="24" cy="24" r="19"/><path d="M32 16l-5 11-11 5 5-11Z"/>',
   fish: '<path d="M4 24c8-12 20-12 28 0-8 12-20 12-28 0ZM32 24l11-8v16Z"/><circle cx="14" cy="22" r="1.4" fill="currentColor"/>',
-  flame: '<path d="M24 5c2 8 11 12 11 23a11 11 0 0 1-22 0c0-5 3-8 5-11 1 3 2 4 4 4-1-6 0-11 2-16Z"/>'
+  flame: '<path d="M24 5c2 8 11 12 11 23a11 11 0 0 1-22 0c0-5 3-8 5-11 1 3 2 4 4 4-1-6 0-11 2-16Z"/>',
+  bucket: '<path d="M8 20L24 8l16 12-16 16Z"/><path d="M8 20l16 16M40 20c4 5 5 9 3 12-2 2-5 0-3-3M14 38c4 5 12 6 20 2"/>',
+  bell: '<path d="M10 34c3-3 3-8 3-13a11 11 0 0 1 22 0c0 5 0 10 3 13ZM20 38a4 4 0 0 0 8 0M24 6v4"/>',
+  medal: '<circle cx="24" cy="29" r="12"/><path d="M15 6l6 12M33 6l-6 12M24 22l2 5 5 .5-4 3.5 1 5-4-3-4 3 1-5-4-3.5 5-.5Z"/>',
+  download: '<path d="M24 6v26M13 22l11 11 11-11M8 40h32"/>',
+  undo: '<path d="M16 12L7 21l9 9M8 21h20a11 11 0 0 1 0 22h-6"/>',
+  crab: '<ellipse cx="24" cy="30" rx="13" ry="8"/><path d="M11 26C5 24 5 16 9 13M37 26c6-2 6-10 2-13M14 36l-5 5M20 38l-2 5M28 38l2 5M34 36l5 5M20 22v-5M28 22v-5"/><circle cx="20" cy="15" r="2"/><circle cx="28" cy="15" r="2"/>',
+  ball: '<circle cx="24" cy="24" r="19"/><circle cx="24" cy="21" r="8"/><path d="M20 16l4 8 4-8"/>',
+  milk: '<path d="M14 8h20l3 8v26H11V16Z"/><path d="M11 16h26M18 8l-3 8M30 8l3 8M18 30c3-3 9 3 12 0"/>',
+  cocoa: '<path d="M24 5c-8 5-13 13-9 22 3 7 12 14 20 9 6-4 3-14-2-20-3-4-6-8-9-11Z"/><path d="M24 12c-3 6-3 14 3 22"/>',
+  cinnamon: '<path d="M12 36L36 10l4 4L16 40Z"/><path d="M16 32l4 4M22 26l4 4M28 20l4 4"/>',
+  marsh: '<rect x="9" y="12" width="30" height="24" rx="8"/><path d="M17 20h2M29 20h2M19 29c3 3 7 3 10 0"/>',
+  leaf: '<path d="M8 40C6 20 18 8 40 8c0 22-12 34-28 32"/><path d="M8 40l22-22"/>',
+  palette: '<path d="M24 5C12 5 4 14 4 24s8 19 18 19c4 0 5-3 3-6-2-4 0-7 4-7h7c5 0 8-3 8-7C44 12 36 5 24 5Z"/><circle cx="14" cy="22" r="2"/><circle cx="21" cy="14" r="2"/><circle cx="31" cy="14" r="2"/><circle cx="37" cy="22" r="2"/>',
+  album: '<rect x="8" y="6" width="32" height="36" rx="4"/><path d="M14 6v36M21 16h12M21 23h12"/>',
+  wand: '<path d="M8 40L32 16M28 12l8 8M38 6v6M35 9h6M12 10v4M10 12h4"/>',
+  plus: '<path d="M24 8v32M8 24h32"/>',
+  rocket: '<path d="M24 5c7 5 10 13 8 24H16C14 18 17 10 24 5Z"/><circle cx="24" cy="18" r="3.5"/><path d="M16 29l-7 8 8-1M32 29l7 8-8-1M20 34l4 9 4-9"/>'
 };
 const ICONOS = {};
 Object.keys(_I).forEach(k => {

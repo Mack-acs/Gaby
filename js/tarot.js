@@ -52,12 +52,12 @@ G.escenas.tarot = { titulo: "Tarot", montar(c) {
   function marcarSiguiente() { document.querySelectorAll(".carta-slot").forEach((m) => m.classList.toggle("sigue", +m.dataset.k === vistas && !m.classList.contains("v"))); }
   function voltear(m) {
     if (fase !== "voltear" || +m.dataset.k !== vistas || m.classList.contains("v")) return;
-    m.classList.add("v"); const d = m._d; vistas++; G.sfx.magia(); G.chispasEn(m, 12); marcarSiguiente();
+    m.classList.add("v"); const d = m._d; G.vistas.add(d.n); G.guardar(); vistas++; G.sfx.magia(); G.chispasEn(m, 12); marcarSiguiente();
     const L = el("div", "tarjeta lectura-t",
       '<span class="kicker">' + POSICIONES[+m.dataset.k] + "</span><h3>" + ic(d.i) + " " + d.n + "</h3><p>" + d.t + "</p>" +
       d.k.map((x) => '<span class="chip">' + x + "</span>").join(""));
     $("#lecturas").appendChild(L); L.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    if (vistas === 3) { G.sel.carta = document.querySelectorAll(".carta-slot")[1]._d.n; G.listo("tarot"); guia.textContent = "Esa es tu tirada."; $("#t-fin").hidden = false; G.lluvia(12); }
+    if (vistas === 3) { G.sel.carta = document.querySelectorAll(".carta-slot")[1]._d.n; G.listo("tarot"); G.premio("tarot"); guia.textContent = "Esa es tu tirada."; $("#t-fin").hidden = false; G.lluvia(12); }
   }
   $("#t-fin").addEventListener("click", () => G.ir("mapa"));
   return () => relojes.forEach(clearTimeout);

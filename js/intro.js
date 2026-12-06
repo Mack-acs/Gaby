@@ -15,7 +15,7 @@ G.escenas.intro = { titulo: "", montar(c) {
     '<div id="int-fin" class="int-fin" hidden>' +
     '<div class="glifo">' + ic("cancer") + "</div>" +
     '<p class="nombre">Cáncer</p>' +
-    '<p class="sub">Tu constelación. Hay siete estaciones esperándote en el mapa de la noche.</p>' +
+    '<p class="sub">Tu constelación. Hay ' + ESTACIONES.length + ' estaciones esperándote en el mapa de la noche.</p>' +
     '<button class="btn" id="entrar">Entrar ' + ic("star") + "</button>" +
     "</div>" +
     (G.hechas.size ? '<button class="btn sec" id="saltar">Seguir donde iba</button>' : "") +

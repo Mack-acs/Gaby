@@ -24,7 +24,7 @@ G.escenas.gatos = { titulo: "Gatitos", montar(c) {
       b.classList.add("visto"); halladas++; G.sfx.nota(halladas); G.vibrar(15); G.chispasEn(b, 12);
       $("#g-lista").insertAdjacentHTML("beforeend", '<span class="chip">' + ic("paw") + " " + GATOS[k] + "</span>");
       $("#g-guia").textContent = halladas < 6 ? "¡Encontraste a " + GATOS[k] + "! Faltan " + (6 - halladas) + "." : "¡Los 6 gatitos están a salvo!";
-      if (halladas === 6) { esc.classList.add("luz-total"); G.listo("gatos"); G.sfx.magia(); G.lluvia(14); $("#g-fin").hidden = false; }
+      if (halladas === 6) { esc.classList.add("luz-total"); G.listo("gatos"); G.premio("gatos"); G.sfx.magia(); G.lluvia(14); $("#g-fin").hidden = false; }
     });
     esc.appendChild(b); gatos.push([b, x, y]);
   });

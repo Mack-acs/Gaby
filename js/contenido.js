@@ -16,11 +16,11 @@ const PLANETAS = {
     t: "Azul, profundo y con alma de mar, justo lo tuyo. Tranquilo por fuera y con un mundo entero por dentro. Si pudieras vivir junto a la playa, no lo pensarías dos veces.",
     dato: "Tiene los vientos más veloces del sistema solar, de más de 1,500 km/h." },
   marte: { n: "Marte", c: "radial-gradient(circle at 35% 30%,#ffb79a,#d9553a 60%,#8e2a1a)", g: "#ff7a5a", claves: ["Valiente", "Aventurera", "Intensa"],
-    t: "Valiente y siempre lista para probar algo nuevo. Cuando algo te emociona, lo vives al máximo. Y entre dinosaurio o hada, tú podrías ser las dos.",
+    t: "Valiente y siempre lista para probar algo nuevo. Cuando algo te emociona, lo vives al máximo. Y entre dragón o hada, tú podrías ser las dos.",
     dato: "Tiene el volcán más grande del sistema solar, el Monte Olimpo, con más del doble de altura que el Everest." }
 };
 const PREGS = [
-  ["¿Qué prefieres ser?", [["Un dinosaurio con moñito", "marte"], ["Un hada con alas moradas", "venus"], ["Un dinosaurio hada, sin discusión", "jupiter"]]],
+  ["¿Qué prefieres ser?", [["Un dragón con moñito", "marte"], ["Un hada con alas moradas", "venus"], ["Un dragón hada, sin discusión", "jupiter"]]],
   ["Sábado ideal…", [["En la playa viendo el atardecer", "neptuno"], ["Leyendo cartas con algo calientito", "saturno"], ["Con gatitos y una manta", "venus"], ["Descubriendo un lugar nuevo", "marte"]]],
   ["Tu superpoder sería…", [["Hablar con los gatos", "jupiter"], ["Leer la mente (solo para los chismes buenos)", "saturno"], ["Respirar bajo el agua", "neptuno"], ["Volar a donde quieras", "marte"]]],
   ["Elige un color de la noche", [["Morado profundo", "saturno"], ["Rosa chicle", "venus"], ["Azul mar", "neptuno"], ["Dorado de estrella", "jupiter"]]]
@@ -30,7 +30,7 @@ const CARTAS = [
   { i: "cat", n: "El Gato que Duerme Todo el Día", k: ["Descanso", "Pausa", "Sin culpa"], t: "Descansar también es productivo. Lo importante puede esperar a que despiertes." },
   { i: "wave", n: "La Sirena de la Playa", k: ["Calma", "Mar", "Libertad"], t: "Hay calma en camino, con sonido de olas y sin pendientes." },
   { i: "star", n: "La Estrella de Navidad", k: ["Sorpresa", "Luz", "Buenas noticias"], t: "Algo que parecía lejano se acerca. Mantén el celular cerca." },
-  { i: "dino", n: "El Dinosaurio Elegante", k: ["Estilo", "Resistencia", "Autenticidad"], t: "Sobrevivió millones de años y con estilo. No cambies tu forma de ser: funciona." },
+  { i: "dragon", n: "El Dragón Elegante", k: ["Estilo", "Resistencia", "Autenticidad"], t: "Cuida su tesoro, vuela alto y lo hace con estilo. No cambies tu forma de ser: funciona." },
   { i: "moon", n: "La Luna de Cáncer", k: ["Intuición", "Sensibilidad", "Confianza"], t: "Confía en tu instinto. Esta temporada casi siempre tiene razón." },
   { i: "octopus", n: "El Pulpo Multitarea", k: ["Energía", "Ocho planes", "Orden"], t: "Ocho brazos, ocho planes. Puedes con todo, pero elige un café y respira." },
   { i: "cup", n: "La Taza de Chocolate", k: ["Calidez", "Disfrutar", "Lo simple"], t: "Un momento calientito se acerca. Disfrútalo despacio, sin mirar la hora." },
@@ -42,7 +42,7 @@ const POSICIONES = ["Pasado", "Presente", "Futuro"];
 const BOTELLAS = [
   { corto: "Género de mi vida", q: "Si tu vida fuera una película, ¿de qué género sería?", op: [
     ["Comedia", "Comedia: entonces ya sé quién se va a robar las mejores escenas."],
-    ["Fantasía", "Fantasía, claro. Con hadas, dinosaurios y todo."],
+    ["Fantasía", "Fantasía, claro. Con hadas, dragones y todo."],
     ["Misterio", "Misterio: guardas más secretos de los que aparentas."],
     ["Aventura", "Aventura. Tiene pinta de tener varias secuelas."]] },
   { corto: "Mi playa", q: "Puedes vivir un mes en una playa. ¿Cómo la eliges?", op: [
@@ -60,11 +60,11 @@ const BOTELLAS = [
     ["Pop para bailar", "Hay que despejar la pista."],
     ["Algo suave y misterioso", "Elegante y enigmática. Funciona."],
     ["Apertura de anime", "Pelo al viento y pose. Obvio."]] },
-  { corto: "Mi dinosaurio", q: "Dinosaurio favorito. Sin pensarlo mucho.", op: [
-    ["T. rex", "Pequeños brazos, enorme personalidad."],
-    ["Triceratops", "Tres cuernos y actitud de líder."],
-    ["Brontosaurio", "Tranquilo y alto, ve el mundo desde arriba."],
-    ["Velociraptor", "Rápido, listo y un poco travieso."]] }
+  { corto: "Mi dragón", q: "Dragón favorito. Sin pensarlo mucho.", op: [
+    ["Dragón de fuego", "Dramático, brillante y siempre hace entrada."],
+    ["Dragón de hielo", "Elegante y tranquilo. Congela el drama."],
+    ["Dragón de mar", "Alma de playa con escamas. Muy tú."],
+    ["Dragón de estrellas", "Vuela de noche y colecciona constelaciones."]] }
 ];
 
 const GATOS = ["Michi Saturno", "Luna", "Sir Bigotes", "Copito", "Galleta", "Miau Navideño"];
@@ -81,10 +81,10 @@ const GUSTOS = [
 ];
 const PERFILES = {
   calma: { t: "Alma de gato en la ventana", i: "cat", d: "Lo tuyo es lo tranquilo: mantita, algo calientito y buena compañía. Ves el mundo con calma y no se te escapa nada." },
-  aventura: { t: "Espíritu de dinosaurio con mochila", i: "dino", d: "Te mueves entre planes sorpresa e ideas raras. Contigo nunca falta de qué hablar ni a dónde ir." },
+  aventura: { t: "Espíritu de dragón con mochila", i: "dragon", d: "Te mueves entre planes sorpresa e ideas raras. Contigo nunca falta de qué hablar ni a dónde ir." },
   mistica: { t: "Bruja moderna", i: "eye", d: "Cartas, constelaciones y mucha intuición. Pregúntale a la Luna: seguro ya sabía lo que ibas a decidir." },
   mar: { t: "Sirena de tiempo completo", i: "wave", d: "Tu lugar feliz tiene sal en el aire. Si hay mar, estás en tu elemento, y hasta el helado en invierno te parece buen plan." },
-  mezcla: { t: "Hada dinosaurio", i: "wings", d: "Empate perfecto: eres un poco de todo y justo por eso no hay nadie igual. Muy tú." }
+  mezcla: { t: "Hada dragón", i: "wings", d: "Empate perfecto: eres un poco de todo y justo por eso no hay nadie igual. Muy tú." }
 };
 
 const HORO = [
@@ -110,3 +110,81 @@ const PRED = [
   "Te vas a reír tanto de algo tonto que no podrás explicarlo después.",
   "Una conversación inesperada te dará una idea que llevaba tiempo esperando."
 ];
+
+// ---- Insignias y cartas secretas ----
+const INSIGNIAS = {
+  tarot: { n: "Lectora de cartas", i: "eye", d: "Terminaste tu primera tirada de tarot." },
+  mar: { n: "Alma de mar", i: "wave", d: "Leíste todos los mensajes de las botellas." },
+  gatos: { n: "Cazagatos", i: "paw", d: "Encontraste a todos los gatitos escondidos." },
+  dragon: { n: "Domadora de dragones", i: "dragon", d: "Llegaste a 300 puntos en la playa." },
+  bola: { n: "Pregunta al universo", i: "ball", d: "Le hiciste seis preguntas a la bola mágica." },
+  choco: { n: "Chocolatera cósmica", i: "cup", d: "Preparaste tres bebidas distintas." },
+  carillon: { n: "Oído de estrella", i: "bell", d: "Llegaste a la ronda 7 del carillón." },
+  color: { n: "Artista de la noche", i: "palette", d: "Pintaste todo el dibujo navideño." },
+  trivia: { n: "Astronauta", i: "rocket", d: "Acertaste 5 preguntas o más de la trivia." },
+  arbol: { n: "Guardiana del árbol", i: "tree", d: "Espantaste a 5 gatitos traviesos." },
+  secreto: { n: "Curiosa", i: "sparkle", d: "Encontraste el secreto escondido en el mapa." },
+  completa: { n: "Lectura completa", i: "star", d: "Abriste los tres sobres de la predicción." }
+};
+// Cartas secretas del tarot: se desbloquean al ganar una insignia.
+const SECRETAS = [
+  { id: "dragon", i: "dragon", n: "La Dragona de la Playa", k: ["Fuego", "Mar", "Libertad"], t: "Vuela sobre las olas y no se despeina. Esta carta dice que ya tienes lo que se necesita para ir más lejos." },
+  { id: "gatos", i: "cat", n: "La Gata Cósmica", k: ["Intuición", "Curiosidad", "Siete vidas"], t: "Nada se le escapa, ni en la oscuridad. Confía en lo que ves cuando los demás no ven nada." },
+  { id: "secreto", i: "star", n: "La Estrella Fugaz", k: ["Deseo", "Sorpresa", "Suerte"], t: "Aparece rápido y solo para quien está mirando. Pide un deseo antes de que se vaya." }
+];
+
+// ---- Bola mágica ----
+const BOLA = [
+  "Las estrellas dicen que sí, pero con helado.",
+  "Pregúntale a un gato. Ellos saben.",
+  "Definitivamente sí. Hasta Júpiter está de acuerdo.",
+  "Mejor mañana. La Luna está en pausa.",
+  "Sí, aunque tendrás que improvisar.",
+  "Por ahora no, pero tampoco te rindas.",
+  "Las cartas dicen que sí. El café dice que quizá.",
+  "Todo apunta a que sí. Ve con estilo.",
+  "Respuesta nublada. Pregunta otra vez, con más fe.",
+  "Un dragón me dijo que no, y con los dragones no se discute.",
+  "Sí. Y lleva algo morado.",
+  "Eso se arregla con una siesta.",
+  "Ni idea, pero suena a una gran aventura.",
+  "El mar dice que sí. El mar nunca se equivoca."
+];
+const BOLA_IDEAS = ["¿Será un buen año?", "¿Hoy toca playa?", "¿Hay que pedir pizza?", "¿Soy más dragón o más hada?", "¿Me conviene una siesta?"];
+
+// ---- Chocolate caliente cósmico ----
+const INGREDIENTES = [
+  { id: "leche", n: "Leche", i: "milk", f: "Cremoso como luna llena.", adj: "Luna Llena", c: "#f1dfc9" },
+  { id: "cacao", n: "Cacao", i: "cocoa", f: "Intenso y de verdad.", adj: "Medianoche", c: "#5a2e1d" },
+  { id: "canela", n: "Canela", i: "cinnamon", f: "Huele a Navidad.", adj: "Invierno Morado", c: "#a8643a" },
+  { id: "malvavisco", n: "Malvaviscos", i: "marsh", f: "Con nubecitas derritiéndose.", adj: "Nube de Saturno", c: "#ffd8ec" },
+  { id: "menta", n: "Menta", i: "leaf", f: "Fresco, como brisa de mar.", adj: "Aurora Boreal", c: "#7fe0b8" },
+  { id: "estrella", n: "Estrella", i: "star", f: "Brilla un poquito en cada sorbo.", adj: "Vía Láctea", c: "#ffe08a" }
+];
+
+// ---- Trivia del espacio ----
+const TRIVIA = [
+  { q: "¿Cuál es el planeta más caliente del sistema solar?", o: ["Mercurio", "Venus", "Marte"], r: 1, e: "Es Venus: su atmósfera atrapa el calor y llega a unos 460 °C, más que Mercurio, aunque Mercurio esté más cerca del Sol." },
+  { q: "¿Qué provoca las mareas del mar?", o: ["El viento", "La Luna", "Los peces"], r: 1, e: "La gravedad de la Luna jala el agua de los océanos. Por eso hay pleamar y bajamar." },
+  { q: "¿Qué es un año luz?", o: ["Una distancia", "Un tiempo muy largo", "Una velocidad"], r: 0, e: "Es la distancia que recorre la luz en un año: casi 9.5 billones de kilómetros." },
+  { q: "¿Cuál planeta gira prácticamente de lado?", o: ["Urano", "Saturno", "Venus"], r: 0, e: "Urano está inclinado casi 98°, así que rueda alrededor del Sol como una pelota." },
+  { q: "¿Cuál es el planeta más grande?", o: ["Saturno", "Neptuno", "Júpiter"], r: 2, e: "Júpiter: caben más de mil Tierras dentro de él." },
+  { q: "¿Qué astro rige al signo de Cáncer?", o: ["El Sol", "La Luna", "Mercurio"], r: 1, e: "La Luna, que también manda en las mareas. Cuadra bastante con tu alma de mar." }
+];
+const TRIVIA_NIVELES = [
+  [0, "Grumete espacial", "Apenas despegando. Hay mucho cielo por explorar."],
+  [3, "Piloto de cohete", "Ya sabes moverte por el sistema solar."],
+  [5, "Astronauta nivel 3", "Conoces el cielo mejor que muchos telescopios."]
+];
+
+// ---- Árbol ----
+const REGALOS_ARBOL = [
+  "Deseo: que tengas un día de playa sin prisas.",
+  "Chiste: ¿Qué hace un gato en el árbol de Navidad? Maulladas de colores.",
+  "Deseo: que esta semana te salude al menos un gato.",
+  "Deseo: una canción nueva que te acompañe todo enero.",
+  "Chiste: ¿Cómo se despide un dragón en Navidad? Fuego, nos vemos."
+];
+
+// ---- Colorear ----
+const PINTURAS = ["#8b5cf6", "#d8c8ff", "#ff9ccf", "#e0479e", "#ffe08a", "#ff9f6e", "#ff5a6a", "#4f8cff", "#4fd1c5", "#3ecf8e", "#ffffff", "#2b1362"];

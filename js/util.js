@@ -1,5 +1,5 @@
 // Utilidades compartidas: DOM, sonido, partículas, avisos, navegación.
-const G = { escenas: {}, hechas: new Set(), sel: {}, resp: [], actual: null, limpiar: null, sonido: false, token: 0 };
+const G = { escenas: {}, hechas: new Set(), sel: {}, resp: [], insig: new Set(), vistas: new Set(), actual: null, limpiar: null, sonido: false, token: 0 };
 const $ = (s, r = document) => r.querySelector(s);
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e; };
 const azar = (a, b) => a + Math.random() * (b - a);
@@ -8,10 +8,12 @@ const baraja = (a) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--)
 const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ---- Progreso guardado (si el navegador no deja, todo sigue funcionando) ----
-function guardar() { try { localStorage.setItem("gaby-lectura", JSON.stringify({ h: [...G.hechas], s: G.sel, r: G.resp })); } catch (e) {} }
-function cargar() { try { const d = JSON.parse(localStorage.getItem("gaby-lectura") || "null"); if (d) { d.h.forEach((x) => G.hechas.add(x)); Object.assign(G.sel, d.s); G.resp = d.r || []; } } catch (e) {} }
+function guardar() { try { localStorage.setItem("gaby-lectura", JSON.stringify({ h: [...G.hechas], s: G.sel, r: G.resp, i: [...G.insig], v: [...G.vistas] })); } catch (e) {} }
+function cargar() { try { const d = JSON.parse(localStorage.getItem("gaby-lectura") || "null"); if (d) { d.h.forEach((x) => G.hechas.add(x)); Object.assign(G.sel, d.s); G.resp = d.r || []; (d.i || []).forEach((x) => G.insig.add(x)); (d.v || []).forEach((x) => G.vistas.add(x)); } } catch (e) {} }
 G.listo = (id) => { G.hechas.add(id); guardar(); };
 G.guardar = guardar;
+// Insignias: se ganan una sola vez y quedan en la colección.
+G.premio = (id) => { if (G.insig.has(id) || !INSIGNIAS[id]) return; G.insig.add(id); guardar(); setTimeout(() => { G.aviso("Insignia nueva: " + INSIGNIAS[id].n); G.sfx.magia(); }, 600); };
 
 // ---- Sonido (apagado hasta que ella lo active) ----
 let _ac;

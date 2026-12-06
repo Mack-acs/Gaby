@@ -38,7 +38,7 @@ G.escenas.botellas = { titulo: "Botellas al mar", montar(c) {
     $("#guardar", m).addEventListener("click", () => {
       G.resp.push(m._r); atrapadas++; botella.remove(); m.remove(); G.sfx.ok();
       $("#b-cuenta").textContent = atrapadas + " de 5";
-      if (atrapadas === 5) { G.listo("botellas"); G.lluvia(14); $("#b-guia").textContent = "Todas las botellas están a salvo."; $("#b-fin").hidden = false; }
+      if (atrapadas === 5) { G.listo("botellas"); G.premio("mar"); G.lluvia(14); $("#b-guia").textContent = "Todas las botellas están a salvo."; $("#b-fin").hidden = false; }
       else $("#b-guia").textContent = "Quedan " + (5 - atrapadas) + " botellas flotando.";
     });
     document.body.appendChild(m);
