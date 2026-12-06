@@ -1,0 +1,32 @@
+// Final: resumen de su lectura, tres sobres con predicciones y botón para compartir.
+G.escenas.final = { titulo: "Predicción", montar(c) {
+  const elegidas = baraja(PRED).slice(0, 3);
+  c.innerHTML =
+    '<p class="kicker centro">Predicción del universo</p><h1 class="centro">2027 para ' + NOMBRE + "</h1>" +
+    '<div class="tarjeta resumen">' +
+    '<p>' + ic("planet") + " Tu planeta: <b>" + (G.sel.planeta || "—") + "</b></p>" +
+    '<p>' + ic("eye") + " Carta del presente: <b>" + (G.sel.carta || "—") + "</b></p>" +
+    '<p>' + ic("paw") + " Tu perfil: <b>" + (G.sel.perfil || "—") + "</b></p>" +
+    '<p>' + ic("cancer") + " Tu constelación: <b>Cáncer</b></p></div>" +
+    '<p class="sub centro" id="f-guia">Abre los tres sobres.</p><div class="sobres" id="sobres"></div>' +
+    '<div id="f-cierre" hidden><p class="firma centro">Feliz Navidad, ' + NOMBRE + ".</p>" + (FIRMA ? '<p class="sub centro">' + FIRMA + "</p>" : "") +
+    '<p class="sub centro">Cuéntame qué planeta te salió y si estás de acuerdo.</p>' +
+    '<div class="centro"><button class="btn" id="f-comp">' + ic("share") + ' Compartir mi lectura</button><button class="btn sec" id="f-vm">' + ic("compass") + " Volver al mapa</button></div></div>";
+  let abiertos = 0;
+  elegidas.forEach((t, k) => {
+    const s = el("button", "sobre", '<span class="solapa"></span><span class="papel"><i></i>' + t + '</span><span class="sello">' + ic("star") + "</span>");
+    s.setAttribute("aria-label", "Sobre " + (k + 1));
+    s.addEventListener("click", () => {
+      if (s.classList.contains("abierto")) return; s.classList.add("abierto"); abiertos++; G.sfx.magia(); G.chispasEn(s, 12);
+      if (abiertos === 3) { $("#f-guia").hidden = true; $("#f-cierre").hidden = false; G.lluvia(40); $("#f-cierre").scrollIntoView({ behavior: "smooth", block: "center" }); }
+    });
+    $("#sobres").appendChild(s);
+  });
+  $("#f-vm").addEventListener("click", () => G.ir("mapa"));
+  $("#f-comp").addEventListener("click", async () => {
+    const r = G.resp.map(([a, b]) => a + ": " + b).join("\n");
+    const texto = "Mi lectura cósmica\nPlaneta: " + (G.sel.planeta || "-") + "\nCarta del presente: " + (G.sel.carta || "-") + "\nPerfil: " + (G.sel.perfil || "-") + (r ? "\n\n" + r : "");
+    try { if (navigator.share) { await navigator.share({ text: texto }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(texto); G.aviso("Copiado. Pégalo en el chat."); } catch (e) { G.aviso("No pude copiarlo. Haz una captura."); }
+  });
+} };

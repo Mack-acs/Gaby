@@ -1,0 +1,51 @@
+:root{--bg1:#0d0520;--bg2:#2b1362;--vio:#8b5cf6;--vio2:#6d3fd8;--lila:#d8c8ff;--rosa:#ff9ccf;--oro:#ffe08a;--mar:#4f8cff;--vidrio:rgba(255,255,255,.07);--borde:rgba(255,255,255,.15)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:#fff;font:400 1.04rem/1.55 Nunito,system-ui,sans-serif;background:var(--bg1);overflow-x:hidden}
+button{font-family:inherit;color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;margin:.3rem 0}
+h1{font-size:2.15rem;line-height:1.15;color:var(--oro);text-shadow:0 0 24px #a06bff}
+h2{font-size:1.55rem}
+p{margin:.4rem 0}
+.sub{color:var(--lila)}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--lila);margin:0}
+.centro{text-align:center}
+
+#fondo{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(120% 80% at 50% 0,#341a73 0,var(--bg1) 62%)}
+.aurora{position:absolute;width:140%;height:50%;left:-20%;filter:blur(60px);opacity:.38;border-radius:50%;animation:aurora 18s ease-in-out infinite alternate}
+.a1{top:-10%;background:linear-gradient(90deg,#7c3aed,#ec4899)}
+.a2{top:35%;background:linear-gradient(90deg,#2563eb,#8b5cf6);animation-delay:-9s;opacity:.25}
+@keyframes aurora{to{transform:translateX(8%) rotate(4deg) scale(1.1)}}
+#estrellas i{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:tit 2.4s infinite alternate}
+@keyframes tit{to{opacity:.15;transform:scale(.5)}}
+
+#hud{position:fixed;z-index:20;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 .7rem;background:linear-gradient(#0d0520dd,transparent)}
+.hud-btn{width:40px;height:40px;display:grid;place-items:center;padding:9px;border:1px solid var(--borde);border-radius:50%;background:var(--vidrio);color:var(--lila);cursor:pointer;backdrop-filter:blur(8px)}
+.hud-btn.oculto{visibility:hidden}
+.hud-btn .ic{width:100%;height:100%}
+#hud-titulo{font:italic 600 1rem Fraunces,serif;color:var(--lila)}
+#escena{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:66px 1.1rem 3rem;min-height:100vh;transition:opacity .25s,filter .25s,transform .25s}
+#escena.saliendo{opacity:0;filter:blur(6px);transform:scale(.985)}
+
+.ic{display:inline-grid;place-items:center;width:1.2em;height:1.2em;vertical-align:-.2em;flex:none}
+.ic svg{width:100%;height:100%}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;margin:.5rem .2rem;padding:.8rem 1.5rem;border:0;border-radius:999px;background:linear-gradient(135deg,#a77bff,#6a3cc4);color:#fff;font:700 1rem Nunito,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(124,77,204,.5);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn.sec{background:var(--vidrio);border:1px solid var(--borde);box-shadow:none}
+.btn[hidden]{display:none}
+.tarjeta{margin:1rem 0;padding:1.1rem;border:1px solid var(--borde);border-radius:20px;background:var(--vidrio);backdrop-filter:blur(10px)}
+.chip{display:inline-flex;align-items:center;gap:.35rem;margin:.15rem;padding:.25rem .75rem;border:1px solid var(--borde);border-radius:999px;background:var(--vidrio);font-size:.85rem;color:var(--lila)}
+.nombre{font:italic 600 1.4rem Fraunces,serif;color:var(--oro)}
+
+#aviso{position:fixed;z-index:60;left:50%;bottom:24px;translate:-50% 30px;max-width:86vw;padding:.6rem 1.1rem;border-radius:999px;background:#2b1362ee;border:1px solid var(--borde);opacity:0;pointer-events:none;transition:.3s;text-align:center}
+#aviso.on{opacity:1;translate:-50% 0}
+
+.chispa{position:fixed;z-index:50;width:16px;height:16px;margin:-8px;pointer-events:none;animation:chispa .8s ease-out forwards}
+.chispa svg{width:100%;height:100%;fill:currentColor}
+@keyframes chispa{to{transform:translate(var(--dx),var(--dy)) scale(.2) rotate(180deg);opacity:0}}
+.copo{position:fixed;top:-30px;z-index:40;width:var(--s);height:var(--s);pointer-events:none;opacity:.4;animation:cae linear forwards}
+.copo svg{width:100%;height:100%;fill:none}
+@keyframes cae{to{transform:translateY(112vh) rotate(320deg)}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.copo,.chispa{display:none}}
