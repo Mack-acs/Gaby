@@ -10,7 +10,7 @@ const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // ---- Progreso guardado (si el navegador no deja, todo sigue funcionando) ----
 function guardar() { try { localStorage.setItem("gaby-lectura", JSON.stringify({ h: [...G.hechas], s: G.sel, r: G.resp, i: [...G.insig], v: [...G.vistas] })); } catch (e) {} }
 function cargar() { try { const d = JSON.parse(localStorage.getItem("gaby-lectura") || "null"); if (d) { d.h.forEach((x) => G.hechas.add(x)); Object.assign(G.sel, d.s); G.resp = d.r || []; (d.i || []).forEach((x) => G.insig.add(x)); (d.v || []).forEach((x) => G.vistas.add(x)); } } catch (e) {} }
-G.listo = (id) => { G.hechas.add(id); guardar(); };
+G.listo = (id) => { if (!G.hechas.has(id)) G.sel.nuevo = id; G.hechas.add(id); guardar(); };
 G.guardar = guardar;
 // Insignias: se ganan una sola vez y quedan en la colección.
 G.premio = (id) => { if (G.insig.has(id) || !INSIGNIAS[id]) return; G.insig.add(id); guardar(); setTimeout(() => { G.aviso("Insignia nueva: " + INSIGNIAS[id].n); G.sfx.magia(); }, 600); };

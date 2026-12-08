@@ -8,8 +8,9 @@ G.escenas.final = { titulo: "Predicción", montar(c) {
     '<p>' + ic("eye") + " Carta del presente: <b>" + (G.sel.carta || "—") + "</b></p>" +
     '<p>' + ic("paw") + " Tu perfil: <b>" + (G.sel.perfil || "—") + "</b></p>" +
     '<p>' + ic("cancer") + " Tu constelación: <b>Cáncer</b></p></div>" +
+    '<div class="cielo-nombre"><svg viewBox="0 0 300 130" aria-hidden="true"><text x="150" y="92" text-anchor="middle" class="nombre-s">' + NOMBRE + '</text></svg><i class="e1"></i><i class="e2"></i><i class="e3"></i><i class="e4"></i><i class="e5"></i></div>' +
     '<p class="sub centro" id="f-guia">Abre los tres sobres.</p><div class="sobres" id="sobres"></div>' +
-    '<div id="f-cierre" hidden><p class="firma centro">Feliz Navidad, ' + NOMBRE + ".</p>" + (FIRMA ? '<p class="sub centro">' + FIRMA + "</p>" : "") +
+    '<div id="f-cierre" hidden><div class="tarjeta carta-f"><span class="kicker">' + ic("carta") + ' Un recado aparte</span>' + CARTA_FINAL.map((t) => "<p>" + t + "</p>").join("") + '<p class="firma-c">Feliz Navidad, ' + NOMBRE + ".</p></div>" + (FIRMA ? '<p class="sub centro">' + FIRMA + "</p>" : "") +
     '<p class="sub centro">Cuéntame qué planeta te salió y si estás de acuerdo.</p>' +
     '<div class="centro"><button class="btn" id="f-comp">' + ic("share") + ' Compartir mi lectura</button><button class="btn sec" id="f-tj">' + ic("download") + ' Guardar mi tarjeta</button><button class="btn sec" id="f-vm">' + ic("compass") + " Volver al mapa</button></div></div>";
   let abiertos = 0;

@@ -49,7 +49,12 @@ const _I = {
   album: '<rect x="8" y="6" width="32" height="36" rx="4"/><path d="M14 6v36M21 16h12M21 23h12"/>',
   wand: '<path d="M8 40L32 16M28 12l8 8M38 6v6M35 9h6M12 10v4M10 12h4"/>',
   plus: '<path d="M24 8v32M8 24h32"/>',
-  rocket: '<path d="M24 5c7 5 10 13 8 24H16C14 18 17 10 24 5Z"/><circle cx="24" cy="18" r="3.5"/><path d="M16 29l-7 8 8-1M32 29l7 8-8-1M20 34l4 9 4-9"/>'
+  rocket: '<path d="M24 5c7 5 10 13 8 24H16C14 18 17 10 24 5Z"/><circle cx="24" cy="18" r="3.5"/><path d="M16 29l-7 8 8-1M32 29l7 8-8-1M20 34l4 9 4-9"/>',
+  flower: '<circle cx="24" cy="17" r="4"/><path d="M24 13c-4-8 4-9 0-10-4 1 4 2 0 10ZM24 21c-4 8 4 9 0 10M20 17c-8-4-9 4-10 0M28 17c8-4 9 4 10 0M24 21v22M24 34c-6-1-9-4-10-9 6 0 9 3 10 9ZM24 38c5 0 8-3 9-7-5 0-8 2-9 7Z"/>',
+  izq: '<path d="M30 8L14 24l16 16"/>',
+  der: '<path d="M18 8l16 16-16 16"/>',
+  arriba: '<path d="M8 30l16-16 16 16"/>',
+  carta: '<rect x="6" y="11" width="36" height="26" rx="4"/><path d="M7 14l17 13 17-13"/>'
 };
 const ICONOS = {};
 Object.keys(_I).forEach(k => {

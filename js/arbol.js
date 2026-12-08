@@ -107,14 +107,14 @@ G.escenas.arbol = { titulo: "Árbol morado", montar(c) {
     const objetivo = colgadasLista.length ? colgadasLista[Math.floor(Math.random() * colgadasLista.length)] : null;
     G.aviso("¡Un gatito travieso se acerca al árbol!");
     void g.offsetWidth;
-    const ms = reducido ? 600 : 5200;
+    const ms = reducido ? 600 : Math.max(2600, 5200 - espantados * 650);
     g.style.transition = "left " + ms + "ms linear,top " + ms + "ms ease-in";
     g.style.left = (objetivo ? parseFloat(objetivo.b.style.left) : 50) + "%"; g.style.top = (objetivo ? parseFloat(objetivo.b.style.top) : 80) + "%";
     let resuelto = false;
     g.addEventListener("click", () => {
       if (resuelto) return; resuelto = true; espantados++; G.sfx.ok(); G.vibrar(20); G.chispasEn(g, 8);
       g.classList.add("huye"); t(() => g.remove(), 450); actualizarGatos();
-      if (espantados >= 5) { G.premio("arbol"); $("#a-nota").textContent = "El árbol está a salvo."; } else t(nuevoGato, 2600);
+      if (espantados >= 5) { finalArbol(); } else t(nuevoGato, Math.max(1200, 2600 - espantados * 350));
     });
     t(() => {
       if (resuelto) return; resuelto = true;
@@ -129,6 +129,13 @@ G.escenas.arbol = { titulo: "Árbol morado", montar(c) {
     }, ms + 150);
   }
 
+  // Final: la estrella cae del cielo y se enciende en la punta.
+  function finalArbol() {
+    G.premio("arbol"); arb.classList.add("a-salvo"); G.lluvia(40); G.sfx.magia();
+    const e = el("span", "estrella-g", ICONOS.star); arb.appendChild(e); void e.offsetWidth; e.classList.add("cae-e");
+    [0, 1, 2, 3, 4].forEach((i) => t(() => G.sfx.nota(i * 2 + 2), 300 + i * 160));
+    t(() => { arb.classList.add("brilla"); G.chispasEn(arb, 24); $("#a-nota").textContent = "Una estrella cayó justo en la punta. Árbol a salvo, Navidad asegurada."; }, 1800);
+  }
   $("#a-fin").addEventListener("click", () => G.ir("mapa"));
   return () => { relojes.forEach(clearTimeout); };
 } };

@@ -116,13 +116,14 @@ const INSIGNIAS = {
   tarot: { n: "Lectora de cartas", i: "eye", d: "Terminaste tu primera tirada de tarot." },
   mar: { n: "Alma de mar", i: "wave", d: "Leíste todos los mensajes de las botellas." },
   gatos: { n: "Cazagatos", i: "paw", d: "Encontraste a todos los gatitos escondidos." },
-  dragon: { n: "Domadora de dragones", i: "dragon", d: "Llegaste a 300 puntos en la playa." },
+  dragon: { n: "Domadora de dragones", i: "dragon", d: "Llegaste al faro cruzando la playa." },
   bola: { n: "Pregunta al universo", i: "ball", d: "Le hiciste seis preguntas a la bola mágica." },
-  choco: { n: "Chocolatera cósmica", i: "cup", d: "Preparaste tres bebidas distintas." },
-  carillon: { n: "Oído de estrella", i: "bell", d: "Llegaste a la ronda 7 del carillón." },
+  choco: { n: "Chocolatera cósmica", i: "cup", d: "Atendiste los tres pedidos del café cósmico." },
+  carillon: { n: "Oído de estrella", i: "bell", d: "Tocaste el carillón completo, las 8 rondas." },
   color: { n: "Artista de la noche", i: "palette", d: "Pintaste todo el dibujo navideño." },
-  trivia: { n: "Astronauta", i: "rocket", d: "Acertaste 5 preguntas o más de la trivia." },
-  arbol: { n: "Guardiana del árbol", i: "tree", d: "Espantaste a 5 gatitos traviesos." },
+  trivia: { n: "Astronauta", i: "rocket", d: "Terminaste la trivia sin perder todas las vidas." },
+  arbol: { n: "Guardiana del árbol", i: "tree", d: "Defendiste el árbol de todos los gatitos traviesos." },
+  ramo: { n: "Florista cósmica", i: "flower", d: "Armaste un ramo y leíste todos sus mensajes." },
   secreto: { n: "Curiosa", i: "sparkle", d: "Encontraste el secreto escondido en el mapa." },
   completa: { n: "Lectura completa", i: "star", d: "Abriste los tres sobres de la predicción." }
 };
@@ -169,12 +170,19 @@ const TRIVIA = [
   { q: "¿Qué es un año luz?", o: ["Una distancia", "Un tiempo muy largo", "Una velocidad"], r: 0, e: "Es la distancia que recorre la luz en un año: casi 9.5 billones de kilómetros." },
   { q: "¿Cuál planeta gira prácticamente de lado?", o: ["Urano", "Saturno", "Venus"], r: 0, e: "Urano está inclinado casi 98°, así que rueda alrededor del Sol como una pelota." },
   { q: "¿Cuál es el planeta más grande?", o: ["Saturno", "Neptuno", "Júpiter"], r: 2, e: "Júpiter: caben más de mil Tierras dentro de él." },
-  { q: "¿Qué astro rige al signo de Cáncer?", o: ["El Sol", "La Luna", "Mercurio"], r: 1, e: "La Luna, que también manda en las mareas. Cuadra bastante con tu alma de mar." }
+  { q: "¿Qué astro rige al signo de Cáncer?", o: ["El Sol", "La Luna", "Mercurio"], r: 1, e: "La Luna, que también manda en las mareas. Cuadra bastante con tu alma de mar." },
+  { q: "¿Qué gata fue la primera de su especie en viajar al espacio?", o: ["Felicette", "Garfield", "Luna"], r: 0, e: "Felicette, una gata francesa, subió en un cohete en 1963 y regresó sana y salva." },
+  { q: "¿Cuánto tarda la luz del Sol en llegar a la Tierra?", o: ["8 segundos", "8 minutos", "8 horas"], r: 1, e: "Unos 8 minutos y 20 segundos. Lo que ves del Sol ya pasó hace un ratito." },
+  { q: "¿A qué elemento pertenece el signo de Cáncer?", o: ["Fuego", "Aire", "Agua"], r: 2, e: "Agua, igual que Escorpio y Piscis. Por eso tanta sensibilidad y tanto mar." },
+  { q: "¿Qué es una luna azul?", o: ["Una luna de color azul", "La segunda luna llena de un mismo mes", "Un eclipse"], r: 1, e: "Es la segunda luna llena que cae en un mismo mes. De azul no tiene nada, solo es rara." },
+  { q: "¿Qué animal fue el primero en orbitar la Tierra, en 1957?", o: ["Un chimpancé", "Un perro llamado Laika", "Una tortuga"], r: 1, e: "Laika, una perrita, viajó en el Sputnik 2. Fue pionera aunque nadie le preguntó." },
+  { q: "¿Cuál es el planeta más cercano al Sol?", o: ["Venus", "Mercurio", "Marte"], r: 1, e: "Mercurio. Da una vuelta al Sol en solo 88 días terrestres." }
 ];
 const TRIVIA_NIVELES = [
   [0, "Grumete espacial", "Apenas despegando. Hay mucho cielo por explorar."],
-  [3, "Piloto de cohete", "Ya sabes moverte por el sistema solar."],
-  [5, "Astronauta nivel 3", "Conoces el cielo mejor que muchos telescopios."]
+  [4, "Piloto de cohete", "Ya sabes moverte por el sistema solar."],
+  [6, "Astronauta nivel 3", "Conoces el cielo mejor que muchos telescopios."],
+  [8, "Comandante de la Luna", "Ni un error. La NASA llamó, pero le dije que estabas ocupada."]
 ];
 
 // ---- Árbol ----
@@ -188,3 +196,60 @@ const REGALOS_ARBOL = [
 
 // ---- Colorear ----
 const PINTURAS = ["#8b5cf6", "#d8c8ff", "#ff9ccf", "#e0479e", "#ffe08a", "#ff9f6e", "#ff5a6a", "#4f8cff", "#4fd1c5", "#3ecf8e", "#ffffff", "#2b1362"];
+
+
+// ---- Ramo: cada flor trae una frase (t: "bonita" o "broma") ----
+const RAMO_TXT = {
+  girasol: { n: "Girasol", t: "bonita", p: "Siempre voltea hacia la luz. Ojalá este año te toque mucha." },
+  lavanda: { n: "Lavanda", t: "bonita", p: "Huele a calma. Te la mando para los días largos." },
+  nochebuena: { n: "Nochebuena", t: "broma", p: "Solo sale en diciembre y ya es la protagonista de todas las fotos. Diva, pero con razón." },
+  hortensia: { n: "Hortensia", t: "bonita", p: "Cambia de color según la tierra donde crece y sigue siendo preciosa. Qué talento." },
+  margarita: { n: "Margarita", t: "broma", p: "Flor oficial de quienes dicen 'ya voy' y siguen en pijama." },
+  tulipan: { n: "Tulipán", t: "bonita", p: "Se abre con el sol y se cierra cuando hace frío. Respeto a quien sabe cuándo descansar." },
+  eucalipto: { n: "Eucalipto", t: "broma", p: "No es flor, pero se coló al ramo con muchísima seguridad. Admiro eso." },
+  pino: { n: "Rama de pino", t: "bonita", p: "Huele a que ya empezó la Navidad en todas partes." },
+  rosa: { n: "Rosa morada", t: "bonita", p: "Las rosas moradas son rarísimas, así que esta hay que cuidarla." },
+  peonia: { n: "Peonía", t: "bonita", p: "Tarda en abrirse, pero cuando lo hace nadie lo olvida. Sin prisa." },
+  gato: { n: "Cola de gato", t: "broma", p: "Se llama así y es planta de verdad. Los gatos todavía no la aprueban." }
+};
+const RAMO_FINAL = {
+  serio: ["Ramo sereno", "Armaste un ramo de los que calman: de los que se dejan en la mesa para que el cuarto entero se sienta mejor."],
+  risa: ["Ramo con humor", "Este ramo se ríe de sí mismo, y eso lo hace mejor. Huele bien y además tiene buen chiste."],
+  mixto: ["Ramo equilibrado", "Mitad risa, mitad calma. Es la mezcla que mejor funciona para casi todo."],
+  cierre: "Quien arma un ramo así tiene buen ojo para lo bonito. Feliz Navidad, "
+};
+
+// ---- Café cósmico: pedidos con requisitos (chk devuelve la pista si el pedido está mal) ----
+const PEDIDOS = [
+  { de: "Un gato con prisa", i: "cat", txt: "Quiere algo dulce, con cacao y malvaviscos. Y sin menta, que lo marea.", seg: 45,
+    chk: (l) => !l.includes("cacao") ? "Le falta cacao." : !l.includes("malvavisco") ? "Pidió malvaviscos." : l.includes("menta") ? "Nada de menta, lo marea." : "" },
+  { de: "Una astronauta dormida", i: "rocket", txt: "Algo fresco y suave: leche y menta, pero nada de cacao.", seg: 40,
+    chk: (l) => !l.includes("leche") ? "Le falta la leche." : !l.includes("menta") ? "Pidió menta." : l.includes("cacao") ? "Sin cacao, que no se duerme." : "" },
+  { de: "La Luna", i: "moon", txt: "Lo más mágico de la carta: estrella, canela y leche. Máximo 4 ingredientes.", seg: 35,
+    chk: (l) => !l.includes("estrella") ? "Le falta una estrella." : !l.includes("canela") ? "Pidió canela." : !l.includes("leche") ? "Le falta la leche." : l.length > 4 ? "Son demasiados ingredientes." : "" }
+];
+
+// ---- Mensajes que aparecen al encender cada estrella del mapa ----
+const MICRO = {
+  planeta: "Ya sabemos de qué planeta eres. El cielo toma nota.",
+  tarot: "Las cartas hablaron. Ahora falta ver si les haces caso.",
+  botellas: "Las botellas llegaron a la orilla correcta.",
+  dragon: "El faro encendió su luz. Esa playa ya es tuya.",
+  gatos: "Todos los gatitos están a salvo, y tú sin asustarte.",
+  bola: "El universo respondió. Con humor, como siempre.",
+  gustos: "Tus gustos quedaron anotados. Buenísimos, por cierto.",
+  choco: "El café cósmico cerró con tres pedidos felices.",
+  arbol: "El árbol brilla. Ya se siente Navidad.",
+  carillon: "Las campanas ya conocen tu ritmo.",
+  ramo: "Un ramo con tu sello. Esa mezcla solo la arma quien tiene buen ojo.",
+  colorear: "Tu obra ya cuelga en la galería de la noche.",
+  trivia: "Misión cumplida: sabes más del cielo que ayer.",
+  horoscopo: "Cáncer, la Luna y el mar te mandan saludos."
+};
+
+// ---- Recado final (puedes editar este texto) ----
+const CARTA_FINAL = [
+  "Hace un mes no sabía de qué planeta eras, ni si eras más dragón o más hada. Ahora sé que eres de las personas que mandan preguntas raras a media tarde, y que esas preguntas se vuelven lo mejor de la conversación.",
+  "Este regalo es un pequeño universo armado con lo que he notado que te gusta: el mar, los gatos, el morado, las cartas y el cielo.",
+  "Ojalá 2027 te traiga buena luz, buenos planes y muchos gatos."
+];

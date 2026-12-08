@@ -1,8 +1,9 @@
-// Chocolate caliente cósmico: arrastra ingredientes a la taza y descubre qué bebida inventaste.
-G.escenas.choco = { titulo: "Chocolate cósmico", montar(c) {
+// Café cósmico: tres pedidos con requisitos y tiempo. Sirve bien los tres para ganar; tienes 3 tazas.
+G.escenas.choco = { titulo: "Café cósmico", montar(c) {
   c.innerHTML =
-    '<p class="kicker centro">Minijuego</p><h2 class="centro">Chocolate caliente cósmico</h2>' +
-    '<p class="sub centro" id="c-guia">Arrastra ingredientes a la taza (o tócalos). Mínimo dos.</p>' +
+    '<p class="kicker centro">Minijuego</p><h2 class="centro">Café cósmico</h2>' +
+    '<div class="pedido" id="c-ped"></div><div class="tiempo"><i id="c-t"></i></div>' +
+    '<p class="centro vidas-k" id="c-vidas"></p>' +
     '<div class="taza-caja" id="c-caja"><svg class="taza" viewBox="0 0 160 150" aria-hidden="true">' +
     '<defs><clipPath id="c-clip"><path d="M24 40h104v44a40 40 0 0 1-40 40H64a40 40 0 0 1-40-40Z"/></clipPath></defs>' +
     '<path class="asa" d="M128 54h8a14 14 0 0 1 0 28h-12" fill="none" stroke="#e4d2ff" stroke-width="8" stroke-linecap="round"/>' +
@@ -10,23 +11,32 @@ G.escenas.choco = { titulo: "Chocolate cósmico", montar(c) {
     '<g clip-path="url(#c-clip)"><rect id="c-liq" x="20" y="124" width="116" height="90" fill="#5a2e1d" style="transition:y .6s,fill .6s"/></g>' +
     '<path d="M24 40h104" stroke="#fff" stroke-width="3"/><ellipse cx="76" cy="132" rx="46" ry="6" fill="#0003"/></svg>' +
     '<span class="vapor v1"></span><span class="vapor v2"></span><span class="vapor v3"></span><span class="cuchara" id="c-cuch"></span></div>' +
-    '<div class="ing-chips" id="c-chips"></div>' +
-    '<div class="estante" id="c-est"></div>' +
-    '<div class="centro"><button class="btn" id="c-go" disabled>' + ic("wand") + ' Preparar</button><button class="btn sec" id="c-vac">' + ic("undo") + " Vaciar</button></div>" +
+    '<div class="ing-chips" id="c-chips"></div><div class="estante" id="c-est"></div>' +
+    '<div class="centro"><button class="btn" id="c-go" disabled>' + ic("cup") + ' Servir</button><button class="btn sec" id="c-vac">' + ic("undo") + " Vaciar</button></div>" +
     '<div id="c-res"></div><div class="centro"><button class="btn sec" id="c-fin" hidden>' + ic("compass") + " Volver al mapa</button></div>";
-  const caja = $("#c-caja"), liq = $("#c-liq"), hechas = G.sel.chocoRec || [];
-  let lista = [], ocupado = false;
+  const caja = $("#c-caja"), liq = $("#c-liq");
+  let lista = [], ocupado = true, n = 0, vidas = 3, perdidas = G.sel.chocoPerdidas || 0, reloj = null, seg = 0, total = 0, suave = perdidas >= 2, fin = false;
+  const quedan = () => Array.from({ length: 3 }, (_, i) => '<span class="vida' + (i < vidas ? "" : " off") + '">' + ic("cup") + "</span>").join("");
   const tinte = () => {
     if (!lista.length) { liq.setAttribute("y", 124); return; }
     let r = 0, g = 0, b = 0; lista.forEach((id) => { const h = INGREDIENTES.find((i) => i.id === id).c; r += parseInt(h.slice(1, 3), 16); g += parseInt(h.slice(3, 5), 16); b += parseInt(h.slice(5, 7), 16); });
-    const n = lista.length; liq.style.fill = "rgb(" + [r, g, b].map((v) => Math.round(v / n)).join(",") + ")"; liq.setAttribute("y", Math.max(52, 112 - lista.length * 14));
+    const k = lista.length; liq.style.fill = "rgb(" + [r, g, b].map((v) => Math.round(v / k)).join(",") + ")"; liq.setAttribute("y", Math.max(52, 112 - lista.length * 14));
   };
   function pintar() {
     $("#c-chips").innerHTML = lista.map((id) => '<span class="chip">' + ic(INGREDIENTES.find((i) => i.id === id).i) + INGREDIENTES.find((i) => i.id === id).n + "</span>").join("");
-    $("#c-go").disabled = lista.length < 2 || ocupado; tinte();
+    $("#c-go").disabled = !lista.length || ocupado; tinte(); $("#c-vidas").innerHTML = quedan();
   }
-  function agregar(id, x, y) {
-    if (ocupado) return; if (lista.length >= 5) { G.aviso("La taza ya está llena"); G.sfx.error(); return; }
+  function pedido() {
+    const p = PEDIDOS[n]; lista = []; ocupado = false; total = seg = p.seg * (suave ? 1.8 : 1); $("#c-res").innerHTML = "";
+    $("#c-ped").innerHTML = '<div class="tarjeta ped-t"><span class="kicker">Pedido ' + (n + 1) + " de " + PEDIDOS.length + '</span><h3>' + ic(p.i) + " " + p.de + "</h3><p>" + p.txt + "</p></div>";
+    pintar(); clearInterval(reloj);
+    reloj = setInterval(() => {
+      if (ocupado) return; seg -= 0.1; const b = $("#c-t"); if (b) { b.style.width = Math.max(0, seg / total * 100) + "%"; b.classList.toggle("poco", seg < total * 0.3); }
+      if (seg <= 0) servir(true);
+    }, 100);
+  }
+  function agregar(id) {
+    if (ocupado || fin) return; if (lista.length >= 5) { G.aviso("La taza ya está llena"); G.sfx.error(); return; }
     lista.push(id); G.sfx.nota(lista.length * 2); G.vibrar(10); const r = caja.getBoundingClientRect(); G.chispas(r.left + r.width / 2, r.top + 60, 6); pintar();
   }
   INGREDIENTES.forEach((ing) => {
@@ -45,30 +55,38 @@ G.escenas.choco = { titulo: "Chocolate cósmico", montar(c) {
     b.addEventListener("pointerup", soltar); b.addEventListener("pointercancel", soltar);
     $("#c-est").appendChild(b);
   });
-  $("#c-vac").addEventListener("click", () => { if (ocupado) return; lista = []; $("#c-res").innerHTML = ""; G.sfx.tap(); pintar(); });
-  $("#c-go").addEventListener("click", () => {
-    if (ocupado || lista.length < 2) return; ocupado = true; pintar(); G.sfx.tap();
-    caja.classList.add("revuelve"); $("#c-guia").textContent = "Revolviendo…";
-    setTimeout(() => {
-      caja.classList.remove("revuelve"); ocupado = false;
-      const ings = lista.map((id) => INGREDIENTES.find((i) => i.id === id)), ids = [...new Set(lista)];
-      const base = ids.includes("cacao") ? "Chocolate" : ids.includes("leche") ? "Leche dorada" : "Infusión";
-      const prio = ["estrella", "menta", "malvavisco", "canela", "cacao", "leche"], marca = prio.find((p) => ids.includes(p));
-      const nombre = base + " " + INGREDIENTES.find((i) => i.id === marca).adj;
-      const clave = [...ids].sort().join("+"), nueva = !hechas.includes(clave);
-      if (nueva) { hechas.push(clave); G.sel.chocoRec = hechas; }
-      G.listo("choco"); if (hechas.length >= 3) G.premio("choco"); G.guardar(); G.sfx.magia(); G.lluvia(14);
-      const brillo = Math.min(5, ids.length + (ids.includes("estrella") ? 1 : 0));
-      $("#c-res").innerHTML = "";
-      const t = el("div", "tarjeta receta",
-        '<span class="kicker">' + (nueva ? "Receta nueva" : "Ya la habías inventado") + "</span><h3>" + nombre + "</h3>" +
-        "<p>" + [...new Set(ings.map((i) => i.f))].join(" ") + "</p>" +
-        '<p class="estrellas-n">' + Array.from({ length: 5 }, (_, i) => '<span class="' + (i < brillo ? "on" : "") + '">' + ic("star") + "</span>").join("") + "</p>" +
-        '<p class="sub peq">Recetas distintas: ' + hechas.length + (hechas.length < 3 ? " (con 3 ganas una insignia)" : "") + "</p>");
-      $("#c-res").appendChild(t); t.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      $("#c-guia").textContent = "Puedes vaciar la taza e inventar otra."; $("#c-fin").hidden = false;
-    }, reducido ? 200 : 1700);
-  });
+  $("#c-vac").addEventListener("click", () => { if (ocupado) return; lista = []; G.sfx.tap(); pintar(); });
+  function servir(tarde) {
+    if (ocupado || fin) return; ocupado = true; clearInterval(reloj); pintar();
+    caja.classList.add("revuelve"); setTimeout(() => {
+      caja.classList.remove("revuelve");
+      const p = PEDIDOS[n], pista = tarde ? "Se acabó el tiempo." : p.chk(lista);
+      if (!pista) {
+        const prisa = seg / total, est = prisa > 0.5 ? 3 : prisa > 0.2 ? 2 : 1; G.sfx.magia(); G.chispasEn(caja, 14); G.vibrar(25);
+        $("#c-res").innerHTML = '<div class="tarjeta receta"><span class="kicker">¡Pedido perfecto!</span><h3>' + p.de + " quedó feliz</h3>" +
+          '<p class="estrellas-n">' + Array.from({ length: 3 }, (_, i) => '<span class="' + (i < est ? "on" : "") + '">' + ic("star") + "</span>").join("") + "</p></div>";
+        n++;
+        if (n >= PEDIDOS.length) return ganar();
+        setTimeout(pedido, 2000);
+      } else {
+        vidas--; G.sfx.error(); G.vibrar(50); pintar();
+        $("#c-res").innerHTML = '<div class="tarjeta receta mal"><span class="kicker">Ese no era</span><h3>' + pista + "</h3><p class='sub peq'>Quedan " + vidas + (vidas === 1 ? " taza" : " tazas") + ".</p></div>";
+        if (vidas <= 0) return perder();
+        setTimeout(() => { lista = []; ocupado = false; seg = Math.max(seg, total * 0.5); pintar(); reloj = setInterval(() => { seg -= 0.1; const b = $("#c-t"); if (b) b.style.width = Math.max(0, seg / total * 100) + "%"; if (seg <= 0) servir(true); }, 100); }, 1400);
+      }
+    }, reducido ? 100 : 1100);
+  }
+  function perder() {
+    fin = true; perdidas++; G.sel.chocoPerdidas = perdidas; G.guardar();
+    $("#c-res").innerHTML += '<div class="centro"><p class="sub">Se acabaron las tazas. ' + (perdidas >= 2 ? "La próxima vez tendrás más tiempo." : "Los pedidos cambian de ánimo, pero se pueden hacer.") + '</p><button class="btn" id="c-re">' + ic("refresh") + " Reintentar</button></div>";
+    $("#c-re").addEventListener("click", () => G.ir("choco"));
+  }
+  function ganar() {
+    fin = true; G.listo("choco"); G.premio("choco"); G.lluvia(34); $("#c-fin").hidden = false;
+    setTimeout(() => { $("#c-res").innerHTML += '<div class="tarjeta ramo-final"><span class="kicker">Café cerrado por hoy</span><h3>Atendiste a toda la galaxia</h3><p>El gato, la astronauta y la Luna se fueron contentos. Tú te ganaste un chocolate de verdad, en algún momento.</p></div>'; $("#c-res").scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 800);
+  }
+  $("#c-go").addEventListener("click", () => servir(false));
   $("#c-fin").addEventListener("click", () => G.ir("mapa"));
-  pintar();
+  pedido();
+  return () => clearInterval(reloj);
 } };
