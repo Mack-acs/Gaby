@@ -120,7 +120,7 @@ const INSIGNIAS = {
   bola: { n: "Pregunta al universo", i: "ball", d: "Le hiciste seis preguntas a la bola mágica." },
   choco: { n: "Chocolatera cósmica", i: "cup", d: "Atendiste los tres pedidos del café cósmico." },
   carillon: { n: "Oído de estrella", i: "bell", d: "Tocaste el carillón completo, las 8 rondas." },
-  color: { n: "Artista de la noche", i: "palette", d: "Pintaste todo el dibujo navideño." },
+  memorama: { n: "Memoria de estrella", i: "moon", d: "Completaste el memorama de constelaciones." },
   trivia: { n: "Astronauta", i: "rocket", d: "Terminaste la trivia sin perder todas las vidas." },
   arbol: { n: "Guardiana del árbol", i: "tree", d: "Defendiste el árbol de todos los gatitos traviesos." },
   ramo: { n: "Florista cósmica", i: "flower", d: "Armaste un ramo y leíste todos sus mensajes." },

@@ -111,9 +111,9 @@ G.escenas.dragon = { titulo: "Dragón de la playa", montar(c) {
   function perder(msg) {
     est = "fin"; gameovers++; K.izq = K.der = false;
     if (gameovers >= 2 && !suave) { suave = true; }
-    $("#j-tit").textContent = msg; $("#j-msg").textContent = suave ? "Modo suave activado: más vidas y cangrejos más lentos. Seguimos desde el último punto." : "Seguimos desde el último punto.";
+    $("#j-tit").textContent = msg; $("#j-msg").textContent = suave ? "Modo suave activado: más vidas y cangrejos más lentos. Empiezas de nuevo, con estrellas y puntos en cero." : "Empiezas de nuevo desde la playa, con estrellas y puntos en cero.";
     $("#j-sub").textContent = "Toca para reintentar"; velo.hidden = false;
-    const reint = () => { velo.removeEventListener("pointerdown", reint); vidas = suave ? 5 : 3; reaparecer(true); pintarHud(); est = "juega"; velo.hidden = true; ultimo = performance.now(); acum = 0; };
+    const reint = () => { velo.removeEventListener("pointerdown", reint); nuevaPartida(); est = "juega"; velo.hidden = true; ultimo = performance.now(); acum = 0; };
     t(() => velo.addEventListener("pointerdown", reint), 500);
   }
   function caer() {
@@ -123,7 +123,7 @@ G.escenas.dragon = { titulo: "Dragón de la playa", montar(c) {
   }
   function ganar() {
     est = "gana"; K.izq = K.der = false; G.sfx.magia(); G.lluvia(30);
-    G.listo("dragon"); G.premio("dragon"); const tot = recogidas + bonus; if (tot > (G.sel.dragonEst || 0)) G.sel.dragonEst = tot; G.guardar();
+    G.listo("dragon", { dorada: recogidas + bonus >= 22 }); G.premio("dragon"); const tot = recogidas + bonus; if (tot > (G.sel.dragonEst || 0)) G.sel.dragonEst = tot; G.guardar();
     t(() => {
       $("#j-tit").textContent = "¡Llegaste al faro!";
       $("#j-msg").textContent = "Juntaste " + tot + " de " + (estrellas.length + totalBloques) + " estrellas" + (tot === estrellas.length + totalBloques ? " (todas, qué nivel)." : ".") + " La luz estaba prendida solo para ti.";

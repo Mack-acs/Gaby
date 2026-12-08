@@ -1,6 +1,11 @@
 // Final: resumen de su lectura, tres sobres con predicciones y botón para compartir.
 G.escenas.final = { titulo: "Predicción", montar(c) {
-  const elegidas = baraja(PRED).slice(0, 3);
+  const lec = G.lectura(), T1 = TEMAS[lec.orden[0]], T2 = TEMAS[lec.orden[1]], cartas = G.sel.cartas || {};
+  // Tres sobres: primero las cartas doradas (cumplido), luego las demás; el orden depende de lo que juntó.
+  const pool = Object.keys(DESTINO).filter((id) => cartas[id]).map((id) => ({ n: DESTINO[id].n, v: cartas[id], txt: cartas[id] === 2 ? DESTINO[id].d : DESTINO[id].p, r: Math.random() }))
+    .sort((a, b) => b.v - a.v || a.r - b.r);
+  const elegidas = pool.slice(0, 3).map((x) => "<small>" + x.n + "</small>" + x.txt);
+  while (elegidas.length < 3) elegidas.push(baraja(PRED)[0]);
   c.innerHTML =
     '<p class="kicker centro">Predicción del universo</p><h1 class="centro">2027 para ' + NOMBRE + "</h1>" +
     '<div class="tarjeta resumen">' +
@@ -8,6 +13,8 @@ G.escenas.final = { titulo: "Predicción", montar(c) {
     '<p>' + ic("eye") + " Carta del presente: <b>" + (G.sel.carta || "—") + "</b></p>" +
     '<p>' + ic("paw") + " Tu perfil: <b>" + (G.sel.perfil || "—") + "</b></p>" +
     '<p>' + ic("cancer") + " Tu constelación: <b>Cáncer</b></p></div>" +
+    '<div class="tarjeta lectura-f"><span class="kicker">Con las cartas que juntaste</span><h2>' + T1.t + "</h2><p>" + T1.p + '</p><p class="toque">Y con un toque de ' + T2.n + ": " + T2.p + "</p>" +
+    '<div class="mis-cartas">' + Object.keys(DESTINO).map((id) => '<span class="mc' + (cartas[id] === 2 ? " dor" : cartas[id] ? "" : " no") + '" title="' + DESTINO[id].n + '">' + ic(DESTINO[id].i) + "</span>").join("") + '</div><p class="sub peq">' + Object.keys(cartas).length + " cartas, " + lec.doradas + " doradas</p></div>" +
     '<div class="cielo-nombre"><svg viewBox="0 0 300 130" aria-hidden="true"><text x="150" y="92" text-anchor="middle" class="nombre-s">' + NOMBRE + '</text></svg><i class="e1"></i><i class="e2"></i><i class="e3"></i><i class="e4"></i><i class="e5"></i></div>' +
     '<p class="sub centro" id="f-guia">Abre los tres sobres.</p><div class="sobres" id="sobres"></div>' +
     '<div id="f-cierre" hidden><div class="tarjeta carta-f"><span class="kicker">' + ic("carta") + ' Un recado aparte</span>' + CARTA_FINAL.map((t) => "<p>" + t + "</p>").join("") + '<p class="firma-c">Feliz Navidad, ' + NOMBRE + ".</p></div>" + (FIRMA ? '<p class="sub centro">' + FIRMA + "</p>" : "") +
@@ -15,7 +22,7 @@ G.escenas.final = { titulo: "Predicción", montar(c) {
     '<div class="centro"><button class="btn" id="f-comp">' + ic("share") + ' Compartir mi lectura</button><button class="btn sec" id="f-tj">' + ic("download") + ' Guardar mi tarjeta</button><button class="btn sec" id="f-vm">' + ic("compass") + " Volver al mapa</button></div></div>";
   let abiertos = 0;
   elegidas.forEach((t, k) => {
-    const s = el("button", "sobre", '<span class="solapa"></span><span class="papel"><i></i>' + t + '</span><span class="sello">' + ic("star") + "</span>");
+    const s = el("button", "sobre", '<span class="solapa"></span><span class="papel"><i></i><span class="pt">' + t + '</span></span><span class="sello">' + ic("star") + "</span>");
     s.setAttribute("aria-label", "Sobre " + (k + 1));
     s.addEventListener("click", () => {
       if (s.classList.contains("abierto")) return; s.classList.add("abierto"); abiertos++; G.sfx.magia(); G.chispasEn(s, 12);
@@ -34,14 +41,9 @@ G.escenas.final = { titulo: "Predicción", montar(c) {
     x.textAlign = "center"; x.fillStyle = "#d8c8ff"; x.font = "700 30px Nunito, sans-serif"; x.fillText("LECTURA CÓSMICA DE NAVIDAD", W / 2, 150);
     x.fillStyle = "#ffe08a"; x.font = "italic 600 120px Fraunces, Georgia, serif"; x.fillText(NOMBRE, W / 2, 290);
     const fila = (t, v, y) => { x.fillStyle = "#d8c8ff"; x.font = "700 28px Nunito, sans-serif"; x.fillText(t, W / 2, y); x.fillStyle = "#fff"; x.font = "italic 600 54px Fraunces, Georgia, serif"; x.fillText(v, W / 2, y + 62); };
-    fila("TU PLANETA", G.sel.planeta || "—", 450); fila("TU CARTA DEL PRESENTE", G.sel.carta || "—", 630); fila("TU PERFIL", G.sel.perfil || "—", 810); fila("TU CONSTELACIÓN", "Cáncer", 990);
+    fila("TU PLANETA", G.sel.planeta || "—", 450); fila("TU CARTA DEL PRESENTE", G.sel.carta || "—", 630); fila("TU PERFIL", G.sel.perfil || "—", 810); fila("TU AÑO", T1.t.replace("Un año de ", "Año de "), 990);
     x.fillStyle = "#ff9ccf"; x.font = "italic 600 44px Fraunces, Georgia, serif"; x.fillText("Feliz Navidad, " + NOMBRE, W / 2, 1120);
-    cv.toBlob(async (blob) => {
-      if (!blob) { G.aviso("No pude crear la imagen."); return; }
-      const f = new File([blob], "mi-lectura-cosmica.png", { type: "image/png" });
-      try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } } catch (er) { if (er && er.name === "AbortError") return; }
-      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "mi-lectura-cosmica.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); G.aviso("Tarjeta guardada");
-    });
+    G.verImagen(cv, "mi-lectura-cosmica.png", "Tu tarjeta");
   });
   $("#f-comp").addEventListener("click", async () => {
     const r = G.resp.map(([a, b]) => a + ": " + b).join("\n");

@@ -11,7 +11,7 @@ const ESTACIONES = [
   ["arbol", "tree", "Árbol morado"],
   ["carillon", "bell", "Carillón de cascabeles"],
   ["ramo", "flower", "Arma tu ramo"],
-  ["colorear", "palette", "Colorea la Navidad"],
+  ["memorama", "moon", "Memorama de constelaciones"],
   ["trivia", "rocket", "Trivia del espacio"],
   ["horoscopo", "cancer", "Horóscopo"]
 ];
@@ -42,14 +42,6 @@ G.escenas.mapa = { titulo: "El mapa de la noche", montar(c) {
     if (++toques === 5) { G.chispas(e.clientX, e.clientY, 18); G.sfx.magia(); G.lluvia(18); if (!G.insig.has("secreto")) G.aviso("Encontraste un secreto"); G.premio("secreto"); }
   });
   document.body.style.setProperty("--prog", (hechas / N).toFixed(2)); document.body.dataset.p = hechas >= 3 ? "1" : "0";
-  if (G.sel.nuevo && MICRO[G.sel.nuevo]) {
-    const id = G.sel.nuevo, est = ESTACIONES.find((e) => e[0] === id); delete G.sel.nuevo; G.guardar();
-    setTimeout(() => {
-      const mo = el("div", "modal-e", '<div class="modal-i"><div class="glifo grande">' + ic(est ? est[1] : "star") + '</div><span class="kicker">Estrella encendida</span><h3>' + (est ? est[2] : "") + "</h3><p>" + MICRO[id] + '</p><small>Toca para seguir</small></div>');
-      mo.addEventListener("click", () => { mo.classList.add("sale"); setTimeout(() => mo.remove(), 350); }); document.body.appendChild(mo);
-      G.sfx.magia(); G.lluvia(20);
-    }, 350);
-  }
   const m = $(".mapa-estrellas", c);
   ESTACIONES.forEach(([id, icono, titulo], k) => {
     const [x, y] = pos[k], hecha = G.hechas.has(id);

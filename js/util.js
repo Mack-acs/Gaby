@@ -10,7 +10,35 @@ const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // ---- Progreso guardado (si el navegador no deja, todo sigue funcionando) ----
 function guardar() { try { localStorage.setItem("gaby-lectura", JSON.stringify({ h: [...G.hechas], s: G.sel, r: G.resp, i: [...G.insig], v: [...G.vistas] })); } catch (e) {} }
 function cargar() { try { const d = JSON.parse(localStorage.getItem("gaby-lectura") || "null"); if (d) { d.h.forEach((x) => G.hechas.add(x)); Object.assign(G.sel, d.s); G.resp = d.r || []; (d.i || []).forEach((x) => G.insig.add(x)); (d.v || []).forEach((x) => G.vistas.add(x)); } } catch (e) {} }
-G.listo = (id) => { if (!G.hechas.has(id)) G.sel.nuevo = id; G.hechas.add(id); guardar(); };
+// Marca una estación como terminada y entrega su carta del destino (dorada si se jugó muy bien).
+G.listo = (id, ext = {}) => {
+  const nueva = !G.hechas.has(id), dor = !!ext.dorada; G.sel.cartas = G.sel.cartas || {};
+  const antes = G.sel.cartas[id] || 0, ahora = dor ? 2 : 1;
+  if (ahora > antes) G.sel.cartas[id] = ahora;
+  G.hechas.add(id); guardar();
+  if (nueva) setTimeout(() => G.mostrarCarta(id), reducido ? 300 : 1700);
+  else if (dor && antes === 1) G.aviso("Tu carta ahora es dorada");
+};
+G.mostrarCarta = (id) => {
+  const d = typeof DESTINO !== "undefined" && DESTINO[id]; if (!d || document.querySelector(".modal-e")) return;
+  const dor = (G.sel.cartas || {})[id] === 2, tema = TEMAS[d.t[dor ? 1 : 0]], tot = Object.keys(G.sel.cartas || {}).length;
+  const mo = el("div", "modal-e", '<div class="modal-i carta-d' + (dor ? " dorada" : "") + '"><span class="kicker">' + (dor ? "Carta dorada" : "Carta del destino") + '</span><div class="glifo grande">' + ic(d.i) + "</div><h3>" + d.n + '</h3><span class="chip">Tema: ' + tema.n + "</span><p>" + d.p + "</p>" + (dor ? '<p class="extra-d">' + d.d + "</p>" : "") + "<small>Cartas juntadas: " + tot + " de " + Object.keys(DESTINO).length + " · toca para seguir</small></div>");
+  mo.addEventListener("click", () => { mo.classList.add("sale"); setTimeout(() => mo.remove(), 350); }); document.body.appendChild(mo);
+  G.sfx.magia(); G.lluvia(dor ? 36 : 18); G.vibrar(30);
+};
+// Muestra una imagen generada para que se pueda guardar en cualquier navegador (también dentro de WhatsApp o Instagram).
+G.verImagen = (cv, nombre, titulo) => {
+  let url; try { url = cv.toDataURL("image/png"); } catch (e) { G.aviso("No pude crear la imagen. Haz una captura de pantalla."); return; }
+  const mo = el("div", "modal-img", '<div class="img-caja"><span class="kicker">' + (titulo || "Tu imagen") + '</span><img alt="' + (titulo || "Imagen") + '" src="' + url + '"><p class="sub peq">Mantén presionada la imagen y elige Guardar, o usa los botones.</p><div class="centro"><a class="btn" id="im-d" download="' + nombre + '" href="' + url + '">' + ic("download") + ' Descargar</a><button class="btn sec" id="im-c">' + ic("share") + ' Compartir</button><button class="btn sec" id="im-x">Cerrar</button></div></div>');
+  mo.addEventListener("click", (e) => { if (e.target === mo || e.target.id === "im-x") mo.remove(); });
+  document.body.appendChild(mo);
+  $("#im-c", mo).addEventListener("click", () => cv.toBlob(async (b) => {
+    if (!b) return G.aviso("Mantén presionada la imagen para guardarla.");
+    const f = new File([b], nombre, { type: "image/png" });
+    try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } } catch (er) { if (er && er.name === "AbortError") return; }
+    G.aviso("Mantén presionada la imagen para guardarla.");
+  }));
+};
 G.guardar = guardar;
 // Insignias: se ganan una sola vez y quedan en la colección.
 G.premio = (id) => { if (G.insig.has(id) || !INSIGNIAS[id]) return; G.insig.add(id); guardar(); setTimeout(() => { G.aviso("Insignia nueva: " + INSIGNIAS[id].n); G.sfx.magia(); }, 600); };

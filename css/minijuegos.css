@@ -196,3 +196,33 @@ body[data-p="0"] .fugaz{display:none}
 .carta-f p{font-size:.98rem}.carta-f .firma-c{font:italic 600 1.2rem Fraunces,Georgia,serif;color:var(--rosa);text-align:right}
 .carta-f .kicker .ic{width:1rem;height:1rem;vertical-align:-.15em}
 @media (prefers-reduced-motion:reduce){.fugaz{display:none}.nombre-s{animation:none;fill:var(--oro);stroke-dashoffset:0}}
+
+/* ----- Cartas del destino y visor de imágenes ----- */
+.carta-d .glifo{margin:.5rem auto}.carta-d p{font-size:.98rem}
+.carta-d.dorada{border-width:2px;background:linear-gradient(160deg,#5a3d12,#2b1362 55%,#3b1d7a);box-shadow:0 0 60px #ffe08a88;position:relative;overflow:hidden}
+.carta-d.dorada::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);background-size:250% 100%;animation:brillo 2.6s linear infinite;pointer-events:none}
+@keyframes brillo{from{background-position:150% 0}to{background-position:-100% 0}}
+.extra-d{color:var(--oro);font-style:italic}
+.modal-img{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:1rem;background:rgba(13,5,32,.9);overflow:auto}
+.img-caja{width:min(360px,100%);text-align:center}
+.img-caja img{display:block;width:100%;max-height:62vh;object-fit:contain;margin:.5rem auto;border-radius:16px;border:2px solid var(--oro);-webkit-touch-callout:default;user-select:auto}
+a.btn{text-decoration:none}
+
+/* ----- Estrellas fugaces del árbol ----- */
+.fug-deseo{position:absolute;z-index:8;left:-12%;width:44px;height:44px;padding:8px;border:0;background:none;color:var(--oro);cursor:pointer;filter:drop-shadow(0 0 10px #ffe08a);animation:cruza 2.6s linear forwards}
+.fug-deseo svg{width:100%;height:100%;fill:currentColor}
+.fug-deseo::before{content:"";position:absolute;right:70%;top:50%;width:70px;height:3px;border-radius:3px;background:linear-gradient(90deg,#fff0,#ffe08a)}
+.fug-deseo.cogida{animation:none;scale:1.7;opacity:0;transition:scale .4s,opacity .4s}
+@keyframes cruza{from{translate:0 0}to{translate:420px 150px}}
+/* ----- Final: cartas y lectura ----- */
+.mis-cartas{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem;margin:.5rem 0}
+.mc{display:grid;place-items:center;aspect-ratio:3/4;padding:22%;border:1px solid var(--borde);border-radius:8px;background:var(--vidrio);color:var(--lila)}
+.mc .ic{width:100%;height:100%}
+.mc.dor{border-color:var(--oro);color:var(--oro);background:rgba(255,224,138,.14);box-shadow:0 0 10px #ffe08a66}
+.mc.no{opacity:.3}
+.lectura-f{text-align:center;border-color:var(--oro);box-shadow:0 0 34px #ffe08a33}
+.lectura-f h2{color:var(--oro);margin:.2rem 0}.lectura-f .toque{color:var(--rosa);font-style:italic}
+.sobre .papel small{display:block;margin-bottom:.2rem;font:700 .62rem Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7a4fc0}
+.mini-c.dorada-m{background:rgba(255,224,138,.16);box-shadow:0 0 12px #ffe08a66}
+.sobre .papel{font-size:.88rem;line-height:1.25;padding:.5rem .8rem}.sobre .papel .pt{display:block;text-align:center}
+.sobre .papel small{display:block;margin-bottom:.25rem}

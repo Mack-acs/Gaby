@@ -1,0 +1,34 @@
+/* Horóscopo ampliado */
+.h-sec{margin:1.6rem 0 .6rem;padding-top:.4rem}
+.h-sec[hidden]{display:none}
+.h-sec.entra{animation:ent .6s both}
+.luna-caja{width:150px;height:150px;margin:.4rem auto;border-radius:50%;transition:box-shadow .8s}
+.luna-caja svg{display:block;width:100%;height:100%}
+.luna-caja.llena{box-shadow:0 0 60px 18px #ffe08a88,0 0 120px 40px #ffe08a33;animation:late 1.6s ease-in-out infinite alternate}
+.fase-n{font:italic 600 1.15rem Fraunces,Georgia,serif;color:var(--oro);margin:.2rem 0}
+.deslizador{-webkit-appearance:none;appearance:none;display:block;width:min(300px,100%);height:10px;margin:.8rem auto;border-radius:6px;background:linear-gradient(90deg,#1d1040,#ffe08a);outline:0;touch-action:pan-y}
+.deslizador::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid var(--oro);box-shadow:0 0 14px #ffe08a;cursor:grab}
+.deslizador::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--oro);box-shadow:0 0 14px #ffe08a;cursor:grab}
+.deslizador:disabled{opacity:.6}
+.areas{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin:.6rem 0}
+.area-c{position:relative;min-height:138px;padding:0;border:0;background:none;perspective:700px;cursor:pointer}
+.area-c .cara{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;padding:.7rem;border:1px solid var(--borde);border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s}
+.area-c .frente{background:linear-gradient(160deg,#3b1d7a,#1a0d3d);color:var(--lila)}
+.area-c .frente .ic{width:2rem;height:2rem;color:var(--oro)}
+.area-c .dorso{transform:rotateY(180deg);background:linear-gradient(160deg,#4a2a86,#2b1362);border-color:var(--oro);font-size:.8rem;line-height:1.3;text-align:center}
+.area-c .dorso p{margin:.1rem 0}.area-c .dorso small{color:var(--oro);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.area-c.v .frente{transform:rotateY(-180deg)}.area-c.v .dorso{transform:rotateY(0)}
+.tragaperras{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.6rem 0}
+.rodillo{display:grid;place-items:center;height:78px;border:2px solid var(--borde);border-radius:14px;background:#150a38;overflow:hidden;font:italic 600 1.25rem Fraunces,Georgia,serif;color:var(--lila)}
+.rodillo.gira{border-color:var(--oro);color:#fff;background:linear-gradient(#150a38,#3b1d7a,#150a38)}
+.rodillo.fija{border-color:var(--c,var(--oro));color:var(--oro);box-shadow:0 0 16px #ffe08a44}
+.rodillo:first-child.fija{color:var(--c)}
+.amuleto{text-align:center;border-color:var(--c,var(--oro));animation:ent .5s both}
+.amuleto h3{color:var(--oro)}
+.amu-ico{width:62px;height:62px;margin:.2rem auto;padding:14px;border:2px solid var(--c,var(--oro));border-radius:50%;color:var(--c,var(--oro));box-shadow:0 0 22px var(--c,#ffe08a)}
+.amu-ico .ic{width:100%;height:100%}
+.elementos{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.6rem 0}
+.elem{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.7rem .2rem;border:1px solid var(--borde);border-radius:14px;background:var(--vidrio);color:var(--lila);font:700 .8rem Nunito,sans-serif;cursor:pointer}
+.elem .ic{width:1.8rem;height:1.8rem}
+.elem.on{border-color:var(--oro);color:var(--oro);background:rgba(255,224,138,.12)}
+.lectura-e{animation:ent .45s both;text-align:center}

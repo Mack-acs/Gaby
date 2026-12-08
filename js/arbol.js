@@ -65,7 +65,30 @@ G.escenas.arbol = { titulo: "Árbol morado", montar(c) {
     $("#a-nota").textContent = "Quedó precioso, " + NOMBRE + ". Ahora personalízalo y abre los regalos.";
     $("#a-fin").hidden = false; $("#a-panel").hidden = false; $("#repisa").classList.add("vacia");
     regalos(); personalizar(); actualizarGatos();
-    t(nuevoGato, 3500);
+    t(nuevoGato, 3500); t(fugaz, 4500);
+  }
+  // Estrellas fugaces: tócalas al vuelo para atrapar deseos (con 5 la carta se vuelve dorada).
+  const DESEOS = [
+    "Deseo concedido: que te sigas riendo así, que se te nota y te queda increíble.",
+    "Deseo concedido: que alguien te diga hoy lo linda que eres. Aquí ya te lo dijeron, por si acaso.",
+    "Deseo concedido: que tus ideas raras sigan llegando. Son lo mejor de mi día.",
+    "Deseo concedido: días de playa, gatos de sobra y quien te mande fotos de ambos.",
+    "Deseo concedido: que nunca dudes de lo especial que eres. Hay evidencia.",
+    "Deseo concedido: que 2027 te trate tan bien como tú tratas a los demás.",
+    "Deseo concedido: buenas noticias sin que las pidas.",
+    "Deseo concedido: más conversaciones largas, más memes malos y más planetas en la lista."
+  ], deseos = baraja(DESEOS); let atrapados = 0;
+  function fugaz() {
+    if (atrapados >= 5 || G.actual !== "arbol") return;
+    const f = el("button", "fug-deseo", ICONOS.star); f.setAttribute("aria-label", "Estrella fugaz: tócala para atrapar un deseo");
+    f.style.top = azar(4, 55) + "%"; f.style.animationDuration = (reducido ? 4 : Math.max(1.5, 2.8 - atrapados * 0.25)) + "s"; arb.appendChild(f);
+    f.addEventListener("click", () => {
+      if (f.classList.contains("cogida")) return; f.classList.add("cogida"); atrapados++; G.sfx.nota(atrapados * 2); G.vibrar(20); G.chispasEn(f, 14);
+      $("#a-nota").textContent = deseos[atrapados - 1] + " (" + atrapados + " de 5)";
+      if (atrapados === 5) { G.listo("arbol", { dorada: true }); G.lluvia(30); } setTimeout(() => f.remove(), 400);
+    });
+    f.addEventListener("animationend", () => { if (!f.classList.contains("cogida")) f.remove(); });
+    t(fugaz, azar(2200, 4200));
   }
 
   // Personalización

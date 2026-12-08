@@ -1,0 +1,6 @@
+/* Pesca de botellas */
+.hud-b{display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin:.3rem 0 .2rem}
+.hud-b .vida .ic{width:1.35rem;height:1.35rem;color:var(--mar)}.hud-b .vida.off .ic{color:#ffffff33}
+.hud-b .chip .ic{width:1rem;height:1rem;color:var(--oro)}
+.lienzo.pesca{aspect-ratio:360/420;width:min(380px,100%);cursor:crosshair}
+.cumpl-b{margin:.4rem 0 .6rem;padding:.6rem .7rem;border-left:3px solid #e0479e;background:#ffe9f5;border-radius:6px;color:#5a1f4e;font:italic 600 1.02rem/1.35 Fraunces,Georgia,serif}

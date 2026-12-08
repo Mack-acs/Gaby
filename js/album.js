@@ -5,9 +5,15 @@ G.escenas.album = { titulo: "Mi colección", montar(c) {
   c.innerHTML =
     '<p class="kicker centro">' + cartas + " de " + todas.length + ' cartas · ' + ganadas + " de " + ins.length + ' insignias</p><h2 class="centro">Mi colección</h2>' +
     '<p class="sub centro">Las cartas normales salen en el tarot (cada tirada puede traer otras). Las secretas aparecen al ganar ciertas insignias.</p>' +
-    '<h3>Cartas</h3><div class="rejilla-c" id="al-c"></div><div id="al-d"></div>' +
+    '<h3>Cartas del destino</h3><div class="rejilla-c" id="al-dest"></div>' +
+    '<h3>Cartas de tarot</h3><div class="rejilla-c" id="al-c"></div><div id="al-d"></div>' +
     '<h3>Insignias</h3><div class="rejilla-i" id="al-i"></div>' +
     '<div class="centro"><button class="btn" id="al-vm">' + ic("compass") + " Volver al mapa</button></div>";
+  Object.keys(DESTINO).forEach((id) => {
+    const d = DESTINO[id], v = (G.sel.cartas || {})[id], b = el("button", "mini-c" + (v ? "" : " bloq") + (v === 2 ? " dorada-m" : ""), ic(v ? d.i : "lock") + "<span>" + (v ? d.n : "Sin ganar") + "</span>");
+    b.addEventListener("click", () => { G.sfx.tap(); if (!v) { G.aviso("Termina esa estación para ganarla"); return; } $("#al-d").innerHTML = ""; const t = el("div", "tarjeta lectura-t", '<span class="kicker">' + (v === 2 ? "Carta dorada" : "Carta del destino") + "</span><h3>" + ic(d.i) + " " + d.n + "</h3><p>" + d.p + "</p>" + (v === 2 ? '<p class="extra-d">' + d.d + "</p>" : "")); $("#al-d").appendChild(t); t.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+    $("#al-dest").appendChild(b);
+  });
   todas.forEach((x) => {
     const b = el("button", "mini-c" + (x.ok ? "" : " bloq") + (x.sec ? " secreta" : ""), ic(x.ok ? x.d.i : "lock") + "<span>" + (x.ok ? x.d.n : x.sec ? "Carta secreta" : "Sin descubrir") + "</span>");
     b.addEventListener("click", () => {
