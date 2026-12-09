@@ -20,14 +20,14 @@
 .bola8{position:relative;display:block;width:220px;height:220px;margin:1rem auto;padding:0;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 34% 28%,#6b55a8 0,#2a1560 28%,#0d0520 70%);box-shadow:0 18px 30px #0008,inset -10px -14px 30px #0009,0 0 40px #8b5cf655}
 .bola8 .sombra8{position:absolute;left:12%;top:8%;width:30%;height:16%;border-radius:50%;background:radial-gradient(#fff9,#fff0 70%);transform:rotate(-30deg)}
 .ventana{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;place-items:center;width:128px;height:128px;border-radius:50%;background:radial-gradient(circle,#4a2d9c,#1a0d3d);box-shadow:inset 0 0 20px #000a,0 0 18px #a77bff77;padding:10px}
-.resp8{display:grid;place-items:center;text-align:center;font:italic 600 .85rem/1.2 Fraunces,Georgia,serif;color:var(--oro);opacity:.9}
+.resp8{display:grid;place-items:center;text-align:center;font:italic 600 .85rem/1.2 Fredoka,Nunito,sans-serif;color:var(--oro);opacity:.9}
 .resp8 .ic{width:2rem;height:2rem}
 .resp8.ver{animation:aparece .8s both}
 .bola8.agita{animation:agita .9s ease-in-out}
 @keyframes agita{10%,50%,90%{transform:translate(-8px,2px) rotate(-6deg)}30%,70%{transform:translate(8px,-2px) rotate(6deg)}}
 
 /* ----- Carillón ----- */
-.ronda{font:italic 600 1.3rem Fraunces,Georgia,serif;color:var(--oro);margin:.6rem 0}
+.ronda{font:italic 600 1.3rem Fredoka,Nunito,sans-serif;color:var(--oro);margin:.6rem 0}
 .campanas{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;width:min(300px,100%);margin:.6rem auto 1rem}
 .campana{aspect-ratio:1;display:grid;place-items:center;padding:24%;border:2px solid var(--c);border-radius:26px;background:color-mix(in srgb,var(--c) 22%,#150a38);color:var(--c);cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s}
 .campana .ic{width:100%;height:100%}
@@ -156,7 +156,7 @@ h3{font-size:1.15rem;color:var(--lila);margin:1.1rem 0 .4rem}
 .flor-b.sel{border-color:var(--oro);background:rgba(255,224,138,.14);color:#fff;box-shadow:0 0 14px #ffe08a44}
 .frase-f{text-align:center;animation:ent .45s both}.frase-f h3{color:var(--oro);margin:.1rem 0}.frase-f.broma{border-color:var(--rosa)}
 .ramo-final{text-align:center;animation:ent .6s both;border-color:var(--oro);box-shadow:0 0 30px #ffe08a33}.ramo-final h3{font-size:1.5rem;color:var(--oro)}
-.ramo-final .cierre{font:italic 600 1.15rem Fraunces,Georgia,serif;color:var(--rosa)}
+.ramo-final .cierre{font:italic 600 1.15rem Fredoka,Nunito,sans-serif;color:var(--rosa)}
 
 /* ----- Vidas, tiempo ----- */
 .vidas-k{margin:.2rem 0}.vidas-k .vida .ic{width:1.3rem;height:1.3rem}
@@ -188,12 +188,12 @@ body[data-p="0"] .fugaz{display:none}
 .modal-i h3{color:var(--oro);font-size:1.4rem}.modal-i small{color:var(--lila)}
 .cielo-nombre{position:relative;margin:.4rem 0;height:120px;border-radius:22px;overflow:hidden;background:linear-gradient(#150a38,#3b1d7a);border:1px solid var(--borde)}
 .cielo-nombre svg{position:absolute;inset:0;width:100%;height:100%}
-.nombre-s{font:italic 600 84px Fraunces,Georgia,serif;fill:transparent;stroke:var(--oro);stroke-width:1.4;stroke-dasharray:620;stroke-dashoffset:620;animation:traza 3.2s ease forwards,rellena 1.2s 2.8s forwards;filter:drop-shadow(0 0 10px #ffd36e)}
+.nombre-s{font:italic 600 84px Fredoka,Nunito,sans-serif;fill:transparent;stroke:var(--oro);stroke-width:1.4;stroke-dasharray:620;stroke-dashoffset:620;animation:traza 3.2s ease forwards,rellena 1.2s 2.8s forwards;filter:drop-shadow(0 0 10px #ffd36e)}
 @keyframes traza{to{stroke-dashoffset:0}}@keyframes rellena{to{fill:var(--oro)}}
 .cielo-nombre i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:tit 1.8s infinite alternate}
 .cielo-nombre .e1{left:10%;top:22%}.cielo-nombre .e2{left:84%;top:18%;animation-delay:-.6s}.cielo-nombre .e3{left:22%;top:78%;animation-delay:-1.1s}.cielo-nombre .e4{left:90%;top:70%;animation-delay:-.3s}.cielo-nombre .e5{left:52%;top:10%;animation-delay:-1.4s}
 .carta-f{text-align:left;border-color:var(--oro);background:linear-gradient(160deg,rgba(255,224,138,.1),var(--vidrio))}
-.carta-f p{font-size:.98rem}.carta-f .firma-c{font:italic 600 1.2rem Fraunces,Georgia,serif;color:var(--rosa);text-align:right}
+.carta-f p{font-size:.98rem}.carta-f .firma-c{font:italic 600 1.2rem Fredoka,Nunito,sans-serif;color:var(--rosa);text-align:right}
 .carta-f .kicker .ic{width:1rem;height:1rem;vertical-align:-.15em}
 @media (prefers-reduced-motion:reduce){.fugaz{display:none}.nombre-s{animation:none;fill:var(--oro);stroke-dashoffset:0}}
 
@@ -226,3 +226,16 @@ a.btn{text-decoration:none}
 .mini-c.dorada-m{background:rgba(255,224,138,.16);box-shadow:0 0 12px #ffe08a66}
 .sobre .papel{font-size:.88rem;line-height:1.25;padding:.5rem .8rem}.sobre .papel .pt{display:block;text-align:center}
 .sobre .papel small{display:block;margin-bottom:.25rem}
+
+/* ----- Pergamino final ----- */
+.modal-perg{position:fixed;inset:0;z-index:125;display:grid;place-items:center;padding:1rem;background:rgba(13,5,32,.86);overflow:auto;animation:aparece .3s both}
+.modal-perg.sale{opacity:0;transition:opacity .35s}
+.perg{width:min(340px,100%);margin:auto}
+.rollo{height:22px;border-radius:12px;background:linear-gradient(#e0c28a,#fff0c4 40%,#caa66a);box-shadow:0 4px 10px #0007}
+.hoja{margin:-2px 8px;padding:1.2rem 1.1rem 1.4rem;background:linear-gradient(#fff3d0,#fbe7b8);color:#4a2c63;text-align:center;box-shadow:inset 0 0 30px #c99a4d55;animation:abre-perg 1s cubic-bezier(.2,.9,.3,1) both;overflow:hidden;transform-origin:top}
+@keyframes abre-perg{from{max-height:0;opacity:.2;padding-top:0;padding-bottom:0}to{max-height:2400px;opacity:1}}
+.hoja .kicker{color:#8a5a2b}.m-perg{margin:.6rem 0;font:600 1.02rem/1.4 Fredoka,Nunito,sans-serif;color:#4a2c63}
+.sep-perg{display:block;width:14px;height:14px;margin:.2rem auto;color:#d19a3a}.sep-perg svg{width:100%;height:100%;fill:currentColor}
+.sello-perg{display:grid;place-items:center;width:44px;height:44px;margin:.8rem auto .4rem;padding:10px;border-radius:50%;background:#c4366a;color:#ffd6e8;box-shadow:0 3px 8px #0006}
+.sello-perg .ic{width:100%;height:100%}
+.mcarta,.area-c{cursor:pointer;-webkit-user-select:none;user-select:none;outline-offset:3px}

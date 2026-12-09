@@ -75,7 +75,7 @@ G.escenas.horoscopo = { titulo: "Horóscopo", montar(c) {
 
   // (b) Rueda de áreas
   AREAS.forEach(([n, ico, txt]) => {
-    const k = el("button", "area-c", '<span class="cara frente">' + ic(ico) + "<b>" + n + '</b></span><span class="cara dorso"><small>' + n + "</small><p>" + txt + "</p></span>");
+    const k0 = el("div", "area-c", '<span class="a-cara a-frente">' + ic(ico) + "<b>" + n + '</b></span><span class="a-cara a-dorso"><small>' + n + "</small><p>" + txt + "</p></span>"); const k = k0; k.setAttribute("role", "button"); k.tabIndex = 0; k.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); k.click(); } });
     k.addEventListener("click", () => {
       if (k.classList.contains("v")) return; k.classList.add("v"); areasV++; G.sfx.nota(areasV); G.vibrar(10); G.chispasEn(k, 8);
       $("#ar-c").textContent = areasV < 6 ? "Voltea las 6 cartas: " + areasV + " de 6" : "Las 6 cartas leídas. Qué semana.";

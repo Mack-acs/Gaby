@@ -100,3 +100,14 @@ G.ir = (id) => {
   };
   if (G.actual === null) entrar(); else { cont.classList.add("saliendo"); setTimeout(entrar, reducido ? 0 : 220); }
 };
+
+// Pergamino: carta enrollada que se abre al terminar un juego con los mensajes que ganó (nada de mensajes durante el juego).
+G.pergamino = (titulo, mensajes, cierre) => {
+  if (!mensajes || !mensajes.length) { cierre && cierre(); return; }
+  document.querySelectorAll(".modal-perg").forEach((m) => m.remove());
+  const mo = el("div", "modal-perg", '<div class="perg"><div class="rollo arriba"></div><div class="hoja"><span class="kicker">' + (titulo || "Para ti") + '</span>' +
+    mensajes.map((t) => '<p class="m-perg">' + t + "</p>").join('<span class="sep-perg">' + ICONOS.star + "</span>") +
+    '<div class="sello-perg">' + ic("star") + '</div><div class="centro"><button class="btn" id="pg-ok">Guardar en el corazón de la noche</button></div></div><div class="rollo abajo"></div></div>');
+  mo.querySelector("#pg-ok").addEventListener("click", () => { mo.classList.add("sale"); setTimeout(() => { mo.remove(); cierre && cierre(); }, 380); });
+  document.body.appendChild(mo); G.sfx.magia(); G.lluvia(14); G.vibrar(25);
+};

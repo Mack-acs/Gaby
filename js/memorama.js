@@ -22,7 +22,7 @@ G.escenas.memorama = { titulo: "Memorama", montar(c) {
   ];
   c.innerHTML =
     '<p class="kicker centro" id="m-ronda">Ronda 1 de 2</p><h2 class="centro">Memorama de constelaciones</h2>' +
-    '<p class="sub centro" id="m-guia">Encuentra las parejas. Cada acierto trae un mensaje para ti.</p>' +
+    '<p class="sub centro" id="m-guia">Encuentra las parejas. Al terminar se abre un pergamino con mensajes para ti.</p>' +
     '<div class="memo-info"><span id="m-tiempo">' + ic("flame") + ' 90 s</span><span id="m-fallos">' + ic("cross") + ' 0 / 10</span><span id="m-combo"></span></div>' +
     '<div class="tiempo"><i id="m-barra"></i></div>' +
     '<div class="memo-cumplido" id="m-cump"><span>Voltea dos cartas para empezar.</span></div>' +
@@ -42,20 +42,20 @@ G.escenas.memorama = { titulo: "Memorama", montar(c) {
     const b = $("#m-barra"); b.style.width = Math.max(0, seg / totalSeg * 100) + "%"; b.classList.toggle("poco", seg < totalSeg * 0.25);
   }
   function mostrar(txt, clase) {
-    cump.innerHTML = "<span>" + txt + "</span>"; cump.className = "memo-cumplido " + (clase || ""); void cump.offsetWidth; cump.classList.add("nuevo");
+    if (!/dorada|lograste/i.test(txt)) return; cump.innerHTML = "<span>" + txt + "</span>"; cump.className = "memo-cumplido " + (clase || ""); void cump.offsetWidth; cump.classList.add("nuevo");
   }
   function empezarRonda() {
     clearInterval(intervalo); terminado = false; activo = false; bloqueo = false; abiertas = []; pares = 0; fallos = 0; combo = 0;
     const n = ronda === 1 ? 6 : 8; total = n; maxFallos = (ronda === 1 ? 10 : 12) + (suave() ? 4 : 0);
     totalSeg = seg = 90 + (suave() ? 40 : 0);
     $("#m-ronda").textContent = "Ronda " + ronda + " de 2"; $("#m-fin").innerHTML = "";
-    $("#m-guia").textContent = ronda === 1 ? "Encuentra las parejas. Cada acierto trae un mensaje para ti." : "Ahora son 8 parejas y menos margen. Tú puedes.";
+    $("#m-guia").textContent = ronda === 1 ? "Encuentra las parejas. Al terminar se abre un pergamino con mensajes para ti." : "Ahora son 8 parejas y menos margen. Tú puedes.";
     mostrar("Voltea dos cartas para empezar. El tiempo corre desde la primera.");
     const iconos = baraja(ICONOS_P).slice(0, n);
     cartas = baraja(iconos.concat(iconos)).map((ico, i) => ({ ico, i, abierta: false, hecha: false, el: null }));
     grid.innerHTML = ""; grid.className = "memo-grid " + (ronda === 1 ? "c3" : "c4");
     cartas.forEach((k) => {
-      const b = el("button", "mcarta", '<span class="cara dorso">' + ic("sparkle") + '</span><span class="cara frente">' + ic(k.ico) + '</span><span class="brillo"></span>');
+      const b = el("div", "mcarta", '<span class="m-cara m-dorso">' + ic("sparkle") + '</span><span class="m-cara m-frente">' + ic(k.ico) + '</span><span class="brillo"></span>'); b.setAttribute("role", "button"); b.tabIndex = 0; b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); } });
       b.setAttribute("aria-label", "Carta"); b.addEventListener("click", () => voltear(k)); k.el = b; grid.appendChild(b);
       b.style.animationDelay = (k.i * 0.04) + "s";
     });
@@ -106,6 +106,7 @@ G.escenas.memorama = { titulo: "Memorama", montar(c) {
     grid.innerHTML = ""; grid.className = ""; $("#m-ronda").textContent = "Memorama completo"; $("#m-guia").textContent = "Ganaste " + ganados.length + " mensajes. Aquí están todos.";
     cump.innerHTML = "<span>" + (dorada ? "Memoria impecable: carta dorada." : "Lo lograste.") + "</span>"; cump.className = "memo-cumplido nuevo combo";
     $("#m-fin").innerHTML = '<div class="tarjeta ramo-final"><span class="kicker">' + fallosTotal + " fallos en total</span><h3>Lo que las estrellas dicen de ti</h3><ul class='memo-lista'>" + ganados.map((g) => "<li>" + g + "</li>").join("") + '</ul><div class="centro"><button class="btn" id="m-vm">' + ic("compass") + ' Volver al mapa</button><button class="btn sec" id="m-otra">' + ic("refresh") + " Jugar otra vez</button></div></div>";
+    setTimeout(() => G.pergamino("Lo que las estrellas dicen de ti", ganados), 1500);
     $("#m-vm").addEventListener("click", () => G.ir("mapa"));
     $("#m-otra").addEventListener("click", () => { ronda = 1; fallosTotal = 0; ganados = []; orden = baraja(CUMPLIDOS); siguienteCump = 0; empezarRonda(); });
   }

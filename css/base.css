@@ -2,7 +2,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;min-height:100vh;color:#fff;font:400 1.04rem/1.55 Nunito,system-ui,sans-serif;background:var(--bg1);overflow-x:hidden}
 button{font-family:inherit;color:inherit}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;margin:.3rem 0}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin:.3rem 0}
 h1{font-size:2.15rem;line-height:1.15;color:var(--oro);text-shadow:0 0 24px #a06bff}
 h2{font-size:1.55rem}
 p{margin:.4rem 0}
@@ -22,7 +22,7 @@ p{margin:.4rem 0}
 .hud-btn{width:40px;height:40px;display:grid;place-items:center;padding:9px;border:1px solid var(--borde);border-radius:50%;background:var(--vidrio);color:var(--lila);cursor:pointer;backdrop-filter:blur(8px)}
 .hud-btn.oculto{visibility:hidden}
 .hud-btn .ic{width:100%;height:100%}
-#hud-titulo{font:italic 600 1rem Fraunces,serif;color:var(--lila)}
+#hud-titulo{font:600 1rem Fredoka,sans-serif;color:var(--lila)}
 #escena{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:66px 1.1rem 3rem;min-height:100vh;transition:opacity .25s,filter .25s,transform .25s}
 #escena.saliendo{opacity:0;filter:blur(6px);transform:scale(.985)}
 
@@ -36,7 +36,7 @@ p{margin:.4rem 0}
 .btn[hidden]{display:none}
 .tarjeta{margin:1rem 0;padding:1.1rem;border:1px solid var(--borde);border-radius:20px;background:var(--vidrio);backdrop-filter:blur(10px)}
 .chip{display:inline-flex;align-items:center;gap:.35rem;margin:.15rem;padding:.25rem .75rem;border:1px solid var(--borde);border-radius:999px;background:var(--vidrio);font-size:.85rem;color:var(--lila)}
-.nombre{font:italic 600 1.4rem Fraunces,serif;color:var(--oro)}
+.nombre{font:600 1.4rem Fredoka,sans-serif;color:var(--oro)}
 
 #aviso{position:fixed;z-index:60;left:50%;bottom:24px;translate:-50% 30px;max-width:86vw;padding:.6rem 1.1rem;border-radius:999px;background:#2b1362ee;border:1px solid var(--borde);opacity:0;pointer-events:none;transition:.3s;text-align:center}
 #aviso.on{opacity:1;translate:-50% 0}

@@ -26,9 +26,9 @@ G.escenas.carillon = { titulo: "Carillón", montar(c) {
     t(() => { turno = true; bloquear(false); $("#k-guia").textContent = "Tu turno."; }, 800 + sec.length * vel);
   }
   function nuevaRonda() {
-    ronda++; sec = []; $("#k-ronda").textContent = "Ronda " + ronda + " de " + RONDAS;
-    // Cada ronda: ronda+1 notas, y la secuencia vieja se conserva al reintentar.
-    for (let i = 0; i < ronda + 1; i++) sec.push(Math.floor(Math.random() * 4));
+    ronda++; if (ronda === 1) sec = []; $("#k-ronda").textContent = "Ronda " + ronda + " de " + RONDAS;
+    // Cada ronda agrega solo una campanada nueva a la misma secuencia.
+    sec.push(Math.floor(Math.random() * 4));
     reproducir();
   }
   function tocar(i) {

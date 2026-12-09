@@ -16,7 +16,7 @@ G.escenas.dragon = { titulo: "Dragón de la playa", montar(c) {
   const cv = $("#j-cv"), x = cv.getContext("2d"), velo = $("#j-velo");
   let m, msgs, crabs, estrellas, parts, bote, p, est = "espera", cam = 0, vidas, gameovers = 0, suave = false, check = false;
   let raf, ultimo = 0, acum = 0, tiempo = 0, buf = 0, coyote = 0, salto = false, relojes = [], recogidas = 0, bonus = 0, totalBloques = 0, vencidos = 0, muertes = 0;
-  const K = { izq: false, der: false };
+  const K = { izq: false, der: false }, mensajesD = [], EXTRA_D = ["Llegar al faro con esa calma es de admirarse. Y de aplaudirse.", "Eres de las personas que se caen, se ríen y vuelven a intentar. Eso se nota y se aprecia.", "Si el juego tuviera un premio a la más linda del faro, ya tendrías la corona."];
   const fondo = []; for (let i = 0; i < 50; i++) fondo.push([azar(0, VW), azar(0, 200), azar(0.6, 1.8)]);
   const t = (f, ms) => { const r = setTimeout(f, ms); relojes.push(r); return r; };
 
@@ -62,7 +62,8 @@ G.escenas.dragon = { titulo: "Dragón de la playa", montar(c) {
     $("#j-est").innerHTML = ic("star") + " " + (recogidas + bonus) + " / " + (estrellas.length + totalBloques);
   }
   let tn;
-  function nota(txt) { const n = $("#j-nota"); n.textContent = txt; n.classList.add("on"); clearTimeout(tn); tn = setTimeout(() => n.classList.remove("on"), 3400); relojes.push(tn); }
+  function nota(txt) { return; /* sin mensajes durante el juego */ }
+  function _nota(txt) { const n = $("#j-nota"); n.textContent = txt; n.classList.add("on"); clearTimeout(tn); tn = setTimeout(() => n.classList.remove("on"), 3400); relojes.push(tn); }
   function chispa(px, py, col, n = 8) { for (let i = 0; i < n; i++) parts.push({ x: px, y: py, vx: azar(-90, 90), vy: azar(-170, -30), t: azar(0.4, 0.8), col }); }
 
   // ---- Controles ----
@@ -100,7 +101,7 @@ G.escenas.dragon = { titulo: "Dragón de la playa", montar(c) {
   function golpear(tx, ty) {
     if (tile(tx, ty) !== 4) return;
     m[ty][tx] = 5; bote[tx + "," + ty] = 0.2; bonus++; chispa(tx * T + T / 2, ty * T, "#ffe08a", 10); G.sfx.ok(); G.vibrar(12);
-    nota(msgs[tx + "," + ty]); pintarHud();
+    mensajesD.push(msgs[tx + "," + ty]); pintarHud();
   }
   function herido() {
     if (p.inv > 0 || est !== "juega") return;
@@ -128,6 +129,7 @@ G.escenas.dragon = { titulo: "Dragón de la playa", montar(c) {
       $("#j-tit").textContent = "¡Llegaste al faro!";
       $("#j-msg").textContent = "Juntaste " + tot + " de " + (estrellas.length + totalBloques) + " estrellas" + (tot === estrellas.length + totalBloques ? " (todas, qué nivel)." : ".") + " La luz estaba prendida solo para ti.";
       $("#j-sub").textContent = vencidos + " cangrejos vencidos"; velo.hidden = false; $("#j-fin").hidden = false;
+      const lista = [...new Set(mensajesD)]; EXTRA_D.forEach((x) => { if (lista.length < 4) lista.push(x); }); setTimeout(() => G.pergamino("Mensajes del camino al faro", lista), 900);
     }, 1500);
   }
 

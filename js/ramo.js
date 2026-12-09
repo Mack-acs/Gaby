@@ -156,8 +156,8 @@ G.escenas.ramo = { titulo: "Arma tu ramo", montar(c) {
     img.onload = () => {
       const cv = document.createElement("canvas"); cv.width = 900; cv.height = 1180; const x = cv.getContext("2d");
       const g = x.createLinearGradient(0, 0, 0, 1180); g.addColorStop(0, "#150a38"); g.addColorStop(1, "#5a2e9a"); x.fillStyle = g; x.fillRect(0, 0, 900, 1180);
-      x.drawImage(img, 50, 130, 800, 907); x.textAlign = "center"; x.fillStyle = "#ffe08a"; x.font = "italic 600 62px Fraunces, Georgia, serif"; x.fillText(titulo, 450, 92);
-      x.fillStyle = "#fff"; x.font = "italic 600 40px Fraunces, Georgia, serif"; x.fillText("Para " + NOMBRE + ", con cariño", 450, 1110);
+      x.drawImage(img, 50, 130, 800, 907); x.textAlign = "center"; x.fillStyle = "#ffe08a"; x.font = "italic 600 62px Fredoka, Georgia, serif"; x.fillText(titulo, 450, 92);
+      x.fillStyle = "#fff"; x.font = "italic 600 40px Fredoka, Georgia, serif"; x.fillText("Para " + NOMBRE + ", con cariño", 450, 1110);
       G.verImagen(cv, "mi-ramo.png", "Tu ramo");
     };
     img.onerror = () => G.aviso("No pude crear la imagen. Haz una captura de pantalla.");

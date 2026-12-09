@@ -1,0 +1,5 @@
+/* Defiende la Luna */
+.lienzo.luna-lz{aspect-ratio:360/520;width:min(360px,100%);cursor:default}
+.luna-lz canvas{touch-action:none}
+.luna-lz .velo h3{font-size:1.35rem;line-height:1.2}
+.luna-lz .velo p{font-size:.95rem;max-width:280px}

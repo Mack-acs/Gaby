@@ -70,15 +70,13 @@ G.escenas.gatos = { titulo: "Gatitos", montar(c) {
     hallado.add(e.g); hallados++; e.n.classList.add("visto"); setTimeout(() => e.n.remove(), 700);
     G.sfx.nota(hallados); G.vibrar(15); G.chispasEn(e.n, 12);
     $("#g-lista").insertAdjacentHTML("beforeend", '<span class="chip">' + ic("paw") + " " + CATS[e.g][0] + "</span>");
-    const tj = $("#g-tarj"); tj.innerHTML = "<b>" + CATS[e.g][0] + "</b><span>" + CATS[e.g][1] + "</span>"; tj.classList.add("on");
-    clearTimeout(tt); tt = setTimeout(() => tj.classList.remove("on"), 3600);
-    $("#g-guia").textContent = hallados < TOTAL ? "¡Encontraste a " + CATS[e.g][0] + "! Faltan " + (TOTAL - hallados) + "." : "¡Los 8 gatitos están a salvo!";
+    $("#g-guia").textContent = "Gatitos encontrados: " + hallados + " de " + TOTAL;
     if (hallados === TOTAL) ganar();
   }
   function susto(e) {
     e.n.classList.add("zas"); setTimeout(() => e.n.remove(), 450);
     vidas--; perdidas++; G.sfx.error(); G.vibrar(60); esc.classList.remove("susto"); void esc.offsetWidth; esc.classList.add("susto");
-    $("#g-guia").textContent = "Era un fantasma travieso. ¡Cuidado!";
+    
     if (vidas <= 0) perder("Los fantasmas se llevaron la noche.");
   }
   function luciernaga() {
@@ -140,6 +138,7 @@ G.escenas.gatos = { titulo: "Gatitos", montar(c) {
   function ganar() {
     est = "fin"; limpiar(); esc.classList.add("luz-total"); const dor = tiempo > 25 || perdidas === 0;
     G.listo("gatos", { dorada: dor }); G.premio("gatos"); G.sfx.magia(); G.lluvia(24); $("#g-fin").hidden = false;
+    setTimeout(() => G.pergamino("Lo que opinan los gatitos de ti", [...hallado].map((g) => CATS[g][0] + ": " + CATS[g][1])), 2600);
     setTimeout(() => {
       mostrarVelo('<div class="glifo grande">' + ic("cat") + '</div><h3>Los 8 están a salvo</h3><p>Terminaste con ' + Math.ceil(tiempo) + " s de sobra y " + vidas + (vidas === 1 ? " vida" : " vidas") + '. Tienes ojo de gata, ' + NOMBRE + ': se nota que los gatitos te buscan a ti.' + (dor ? " Tu carta salió dorada." : "") + '</p><button class="btn sec" id="g-otra">' + ic("refresh") + ' Jugar otra vez</button>');
       $("#g-otra").addEventListener("pointerdown", (e) => { e.stopPropagation(); reiniciar(); velo.hidden = true; est = "juega"; ultimo = performance.now(); });

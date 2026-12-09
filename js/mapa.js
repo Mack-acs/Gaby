@@ -5,10 +5,9 @@ const ESTACIONES = [
   ["botellas", "bottle", "Botellas al mar"],
   ["dragon", "dragon", "Dragón de la playa"],
   ["gatos", "paw", "Gatitos en la oscuridad"],
-  ["bola", "ball", "Bola mágica"],
+  ["luna", "star", "Defiende la Luna"],
   ["gustos", "cards", "Me gusta o paso"],
-  ["choco", "cup", "Café cósmico"],
-  ["arbol", "tree", "Árbol morado"],
+  ["regalos", "gift", "Reparto navideño"],
   ["carillon", "bell", "Carillón de cascabeles"],
   ["ramo", "flower", "Arma tu ramo"],
   ["memorama", "moon", "Memorama de constelaciones"],
@@ -20,7 +19,7 @@ G.escenas.mapa = { titulo: "El mapa de la noche", montar(c) {
   const hechas = ESTACIONES.filter((e) => G.hechas.has(e[0])).length, todas = hechas === N;
   const siguiente = ESTACIONES.find((e) => !G.hechas.has(e[0]));
   // Posiciones en zigzag: x alterna, y reparte la altura.
-  const X = [50, 28, 72, 28, 72, 30, 70, 28, 72, 32, 68, 28, 70, 30];
+  const X = [50, 28, 72, 28, 72, 30, 70, 28, 72, 32, 68, 28, 70];
   const pos = ESTACIONES.map((e, k) => [X[k % X.length], 3 + k * (88 / (N - 1))]);
   pos.push([50, 97]);
   let svg = "";

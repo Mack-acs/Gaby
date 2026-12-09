@@ -1,0 +1,17 @@
+#r2-caja{position:relative;max-width:360px;margin:0 auto;border-radius:22px;overflow:hidden;border:3px solid #fff;box-shadow:0 6px 0 rgba(120,80,200,.35);touch-action:none;background:#150a38}
+#r2-cv{display:block;width:100%;height:auto}
+.hud-r{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;pointer-events:none;color:#fff;font-weight:700;font-size:14px}
+.hud-r svg{width:16px;height:16px;vertical-align:-3px}
+.hud-r>span{background:rgba(20,10,56,.55);border-radius:999px;padding:3px 9px;display:inline-flex;align-items:center;gap:3px}
+.vida-r{display:inline-flex;color:#ff9ccf}.vida-r.off{opacity:.25}
+.combo-r{color:#ffe08a;margin-left:4px}
+.mun-r span{opacity:.25;display:inline-flex}.mun-r span.on{opacity:1;color:#ffe08a}
+.velo{position:absolute;inset:0;background:rgba(21,10,56,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px;gap:6px}
+.velo[hidden]{display:none}
+.velo .glifo.grande svg{width:46px;height:46px;color:#ffe08a}
+.velo h3{margin:4px 0;font-size:22px}.velo p{margin:0;font-size:14px;opacity:.9}.velo small{opacity:.7}
+.btn-soltar{margin:12px auto 4px;display:inline-flex;align-items:center;gap:8px;padding:16px 38px;font-size:18px;font-weight:700;color:#fff;background:linear-gradient(#ff7fc0,#c4366a);border:3px solid #fff;border-radius:999px;box-shadow:0 5px 0 #8f2450;touch-action:manipulation;cursor:pointer}
+.btn-soltar svg{width:22px;height:22px}
+.btn-soltar:active{transform:translateY(3px);box-shadow:0 2px 0 #8f2450}
+.btn-soltar.vacio{filter:grayscale(.7);opacity:.6}
+.peq{font-size:12px;opacity:.7}

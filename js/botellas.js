@@ -79,22 +79,14 @@ G.escenas.botellas = { titulo: "Botellas al mar", montar(c) {
     $("#b-tit").textContent = "¡Pesca completa!";
     $("#b-msg").textContent = "Atrapaste las 5 botellas con " + vidas + (vidas === 1 ? " vida" : " vidas") + " y " + estrellas + " estrellas de mar. Quedaron " + Math.ceil(restante) + " segundos en el reloj." + (dorada ? " Sin una sola picadura: carta dorada." : "");
     $("#b-sub").textContent = ""; velo.hidden = false; $("#b-fin").hidden = false; $("#b-guia").textContent = "Todas las botellas están a salvo.";
+    setTimeout(() => G.pergamino("Los mensajes de las botellas", ganadasB), 1800);
   }
 
+  const ganadasB = [];
   function abrir(o) {
-    est = "pausa"; const k = cola.shift(), q = BOTELLAS[k];
-    const m = el("div", "modal-b", '<div class="pergamino"><span class="kicker">Mensaje en la botella</span><p class="cumpl-b">' + CUMPLIDOS_BOT[k] + "</p><h3>" + q.q + '</h3><div class="resp"></div><p class="reaccion" id="reac"></p><button class="btn" id="guardar" disabled>Guardar en la arena ' + ic("shell") + "</button></div>");
-    q.op.forEach(([txt, rta]) => {
-      const b = el("button", "opt", txt);
-      b.addEventListener("click", () => { G.sfx.nota(2); $(".resp", m).querySelectorAll(".opt").forEach((z) => z.classList.remove("sel")); b.classList.add("sel"); $("#reac", m).textContent = rta; $("#guardar", m).disabled = false; m._r = [q.corto, txt]; });
-      $(".resp", m).appendChild(b);
-    });
-    $("#guardar", m).addEventListener("click", () => {
-      G.resp.push(m._r); atrapadas++; m.remove(); G.sfx.ok(); hud(); anz.cogido = null;
-      if (atrapadas >= META) return ganar();
-      $("#b-guia").textContent = "Quedan " + (META - atrapadas) + " botellas flotando."; est = "juega"; ultimo = performance.now(); poblar();
-    });
-    document.body.appendChild(m);
+    const k = cola.shift(); ganadasB.push(CUMPLIDOS_BOT[k]); atrapadas++; G.sfx.ok(); G.vibrar(15); hud(); anz.cogido = null;
+    if (atrapadas >= META) return ganar();
+    $("#b-guia").textContent = "Botellas: " + atrapadas + " de " + META; poblar();
   }
 
   function paso(dt) {

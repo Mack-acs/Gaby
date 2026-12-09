@@ -2,7 +2,7 @@
 .memo-info{display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin:.5rem 0 .2rem;font-weight:700;font-size:.92rem;color:var(--lila)}
 .memo-info .ic{width:1rem;height:1rem;color:var(--oro)}
 #m-combo{color:var(--oro);min-width:6.2rem;text-align:right}
-.memo-cumplido{min-height:4.2rem;display:grid;place-items:center;margin:.3rem 0 .6rem;padding:.6rem .9rem;border:1px solid var(--borde);border-radius:16px;background:var(--vidrio);text-align:center;font:italic 600 1.02rem/1.35 Fraunces,Georgia,serif;color:#fff}
+.memo-cumplido{min-height:4.2rem;display:grid;place-items:center;margin:.3rem 0 .6rem;padding:.6rem .9rem;border:1px solid var(--borde);border-radius:16px;background:var(--vidrio);text-align:center;font:italic 600 1.02rem/1.35 Fredoka,Nunito,sans-serif;color:#fff}
 .memo-cumplido.nuevo{animation:memo-pop .5s cubic-bezier(.3,1.5,.5,1)}
 .memo-cumplido.combo{border-color:var(--oro);box-shadow:0 0 22px #ffe08a55;color:var(--oro)}
 @keyframes memo-pop{from{transform:scale(.88);opacity:0}}
@@ -11,12 +11,12 @@
 .memo-grid.c4{grid-template-columns:repeat(4,1fr);max-width:360px}
 .mcarta{position:relative;aspect-ratio:3/4;padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,1.2,.5,1);animation:ent .5s both;touch-action:manipulation}
 .mcarta.volteada{transform:rotateY(180deg)}
-.mcarta .cara{position:absolute;inset:0;display:grid;place-items:center;padding:24%;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.mcarta .cara .ic{width:100%;height:100%}
-.mcarta .dorso{background:linear-gradient(145deg,#5b34b8,#2b1362);border:2px solid #a77bff;color:var(--lila);box-shadow:0 4px 10px #0006}
-.mcarta .frente{transform:rotateY(180deg);background:linear-gradient(145deg,#fff3c9,#e4d2ff);border:2px solid var(--oro);color:#4c2a99}
+.mcarta .m-cara{position:absolute;inset:0;display:grid;place-items:center;padding:24%;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mcarta .m-cara .ic{width:100%;height:100%}
+.mcarta .m-dorso{background:linear-gradient(145deg,#5b34b8,#2b1362);border:2px solid #a77bff;color:var(--lila);box-shadow:0 4px 10px #0006}
+.mcarta .m-frente{transform:rotateY(180deg);background:linear-gradient(145deg,#fff3c9,#e4d2ff);border:2px solid var(--oro);color:#4c2a99}
 .mcarta .brillo{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(180deg);background:linear-gradient(115deg,transparent 30%,rgba(255,160,230,.45) 45%,rgba(140,220,255,.45) 55%,transparent 70%);background-size:260% 100%;animation:brillo 3s linear infinite;pointer-events:none;mix-blend-mode:screen}
-.mcarta.acertada .frente{background:linear-gradient(145deg,#ffe08a,#ffc7ee);box-shadow:0 0 18px #ffe08a99}
+.mcarta.acertada .m-frente{background:linear-gradient(145deg,#ffe08a,#ffc7ee);box-shadow:0 0 18px #ffe08a99}
 .mcarta.agita{animation:memo-agita .45s}
 @keyframes memo-agita{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
 .mcarta.volteada.agita{animation:memo-agita .45s}

@@ -39,10 +39,10 @@ G.escenas.final = { titulo: "Predicción", montar(c) {
     for (let i = 0; i < 110; i++) { x.globalAlpha = 0.3 + rnd() * 0.6; x.fillStyle = "#fff"; x.beginPath(); x.arc(rnd() * W, rnd() * H, 1 + rnd() * 2.4, 0, 7); x.fill(); } x.globalAlpha = 1;
     x.strokeStyle = "#ffe08a"; x.lineWidth = 4; x.strokeRect(36, 36, W - 72, H - 72);
     x.textAlign = "center"; x.fillStyle = "#d8c8ff"; x.font = "700 30px Nunito, sans-serif"; x.fillText("LECTURA CÓSMICA DE NAVIDAD", W / 2, 150);
-    x.fillStyle = "#ffe08a"; x.font = "italic 600 120px Fraunces, Georgia, serif"; x.fillText(NOMBRE, W / 2, 290);
-    const fila = (t, v, y) => { x.fillStyle = "#d8c8ff"; x.font = "700 28px Nunito, sans-serif"; x.fillText(t, W / 2, y); x.fillStyle = "#fff"; x.font = "italic 600 54px Fraunces, Georgia, serif"; x.fillText(v, W / 2, y + 62); };
+    x.fillStyle = "#ffe08a"; x.font = "italic 600 120px Fredoka, Georgia, serif"; x.fillText(NOMBRE, W / 2, 290);
+    const fila = (t, v, y) => { x.fillStyle = "#d8c8ff"; x.font = "700 28px Nunito, sans-serif"; x.fillText(t, W / 2, y); x.fillStyle = "#fff"; x.font = "italic 600 54px Fredoka, Georgia, serif"; x.fillText(v, W / 2, y + 62); };
     fila("TU PLANETA", G.sel.planeta || "—", 450); fila("TU CARTA DEL PRESENTE", G.sel.carta || "—", 630); fila("TU PERFIL", G.sel.perfil || "—", 810); fila("TU AÑO", T1.t.replace("Un año de ", "Año de "), 990);
-    x.fillStyle = "#ff9ccf"; x.font = "italic 600 44px Fraunces, Georgia, serif"; x.fillText("Feliz Navidad, " + NOMBRE, W / 2, 1120);
+    x.fillStyle = "#ff9ccf"; x.font = "italic 600 44px Fredoka, Georgia, serif"; x.fillText("Feliz Navidad, " + NOMBRE, W / 2, 1120);
     G.verImagen(cv, "mi-lectura-cosmica.png", "Tu tarjeta");
   });
   $("#f-comp").addEventListener("click", async () => {
