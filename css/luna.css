@@ -3,3 +3,8 @@
 .luna-lz canvas{touch-action:none}
 .luna-lz .velo h3{font-size:1.35rem;line-height:1.2}
 .luna-lz .velo p{font-size:.95rem;max-width:280px}
+
+.luna-guia{list-style:none;margin:.8rem 0 0;padding:.8rem;border:2px dashed var(--cute-borde,#e9d5ff);border-radius:20px;background:#ffffff0d;font-size:.86rem;line-height:1.35}
+.luna-guia li{display:flex;gap:.6rem;align-items:flex-start;margin:.45rem 0}
+.luna-guia i{flex:none;width:16px;height:16px;margin-top:.15rem;border-radius:50%}
+.luna-guia i.pw{background:#1a0d3d;border:3px solid}

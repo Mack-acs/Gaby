@@ -6,7 +6,7 @@ G.escenas.horoscopo = { titulo: "Horóscopo", montar(c) {
     ["Creatividad", "palette", "Se te va a ocurrir algo buenísimo mientras haces otra cosa. Tu cabeza trae ideas bonitas de fábrica."],
     ["Diversión", "ball", "Una tontería te va a dar risa por mucho más tiempo del normal. Tu risa, por cierto, es de las mejores cosas del día."],
     ["Energía", "flame", "Tu energía va a rendir más de lo que piensas. Cuando te animas, contagias a todo el que está cerca."],
-    ["Intuición", "eye", "Una corazonada va a tener razón, otra vez. Eres lista, y se nota hasta en cómo preguntas las cosas."]
+    ["Intuición", "eye", "Una corazonada va a tener razón, otra vez. Hasta tus preguntas raras tienen su encanto."]
   ];
   const COLORES = [["Violeta", "#8b5cf6", "El color de tu casa en el cielo. Hoy todo lo morado juega a tu favor."], ["Rosa", "#ff9ccf", "Color de gente con buen corazón. Se te nota, no lo disimules."], ["Plata", "#d9d6e8", "El color de la Luna, tu regente. Brillas sin hacer ruido."], ["Azul mar", "#4f8cff", "Para días de playa, de calma y de pensamientos largos."], ["Dorado", "#ffe08a", "Color de las cosas que valen la pena. Y de ti, sin exagerar."]];
   const ANIMALES = [["Gato", "cat", "Curioso, independiente y con cara de que ya lo sabe todo. Te queda."], ["Dragón", "dragon", "Cuida tesoros y escupe fuego solo cuando hace falta. Tú igual."], ["Pulpo", "octopus", "Ocho brazos para abrazar ideas. Hace mil cosas a la vez y le salen bien."], ["Pez", "fish", "Va con la corriente, pero sabe a dónde llega. Sabias decisiones."], ["Búho", "wings", "Despierta cuando todos duermen y ve lo que los demás no ven."]];

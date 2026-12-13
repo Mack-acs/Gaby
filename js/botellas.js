@@ -5,7 +5,7 @@ const CUMPLIDOS_BOT = [
   "Eres muy linda, Gaby. Y lo digo sin exagerar: de las que uno voltea a ver dos veces.",
   "Tu forma de preguntar cosas raras vuelve interesante cualquier conversación. Ojalá nunca la pierdas.",
   "Tienes una risa que se contagia y un humor que da gusto. Hacer reír a alguien así es un lujo.",
-  "Eres lista, curiosa y distinta a todos. Esa mezcla es difícil de encontrar y te queda increíble."
+  "Eres curiosa y distinta a todos. Esa mezcla es difícil de encontrar y te queda increíble."
 ];
 G.escenas.botellas = { titulo: "Botellas al mar", montar(c) {
   const W = 360, H = 420, MAR = 90, META = 5, TIEMPO = 75;

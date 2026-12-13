@@ -47,7 +47,7 @@ G.escenas.ramo = { titulo: "Arma tu ramo", montar(c) {
     cerezo: { n: "Flor de cerezo", q: "luz", p: "Hay personas que hacen más bonito el lugar donde llegan. Tú eres una." },
     amapola: { n: "Amapola", q: "valentia", p: "Eres más valiente de lo que crees, y se nota en cómo te lanzas a las cosas." },
     orquidea: { n: "Orquídea", q: "gusto", p: "Tienes un estilo elegante sin esfuerzo. Pareces sacada de una revista, pero más divertida." },
-    lirio: { n: "Lirio", q: "ingenio", p: "Eres lista de verdad: se nota en lo que preguntas y hasta en lo que callas." },
+    lirio: { n: "Lirio", q: "ingenio", p: "Tienes una forma de ver las cosas que no se encuentra en cualquier lado." },
     gerbera: { n: "Gerbera", q: "risa", p: "Tu risa es de lo mejor que tiene este diciembre. En serio." },
     nomeolvides: { n: "No me olvides", q: "ternura", p: "Eres de las personas que se quedan en la memoria, y siempre para bien." },
     jazmin: { n: "Jazmín", q: "autentica", p: "Eres tan natural que haces que los demás se relajen. Ese es un talento raro." },

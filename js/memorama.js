@@ -6,7 +6,7 @@ G.escenas.memorama = { titulo: "Memorama", montar(c) {
     "Tienes una sonrisa de esas que arreglan el día.",
     "Eres de las personas más lindas que he conocido, y no es exageración.",
     "Tu forma de preguntar cosas raras es lo mejor de mi día.",
-    "Eres inteligente, y además te ves bien siéndolo. Injusto para los demás.",
+    "Tienes una sonrisa que arregla el día. Injusto para los demás.",
     "Contigo hasta una conversación de nada se vuelve interesante.",
     "Das ganas de contarte cosas, y eso es un talento raro.",
     "Eres muy linda por fuera y todavía más por dentro.",
@@ -71,7 +71,7 @@ G.escenas.memorama = { titulo: "Memorama", montar(c) {
     k.abierta = true; k.el.classList.add("volteada"); G.sfx.tap(); G.vibrar(6); abiertas.push(k);
     if (abiertas.length < 2) return;
     bloqueo = true; const [a, b] = abiertas;
-    if (a.ico === b.ico) t(() => acierto(a, b), 450); else t(() => fallo(a, b), 800);
+    if (a.ico === b.ico) t(() => acierto(a, b), 450); else t(() => fallo(a, b), 1100);
   }
   function acierto(a, b) {
     a.hecha = b.hecha = true; a.el.classList.add("acertada"); b.el.classList.add("acertada"); pares++; combo++; abiertas = []; bloqueo = false;

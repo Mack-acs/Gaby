@@ -6,7 +6,7 @@ G.escenas.regalos = { titulo: "Reparto navideño", montar(c) {
     NOMBRE + ", entregaste los 15 regalos con puntería y buen humor. Así se reparte la Navidad.",
     "Eres de esas personas que convierten una idea absurda, como un gato en un trineo volador, en el mejor plan del día.",
     "Tu risa se contagia. A donde llegas, el ambiente mejora, y creo que ni te das cuenta.",
-    "Se nota a leguas que eres lista, y además muy linda. Combinación peligrosa, pero de la buena.",
+    "Se nota a leguas que eres muy linda. Combinación peligrosa, pero de la buena.",
     "Deseo de Navidad: que te llegue todo lo bonito que tú repartes sin esfuerzo."
   ];
   c.innerHTML =
@@ -29,13 +29,13 @@ G.escenas.regalos = { titulo: "Reparto navideño", montar(c) {
 
   // ---- Parámetros por tramo (cada 5 entregas) ----
   const tramo = () => Math.min(2, Math.floor(S.entregados / 5));
-  const velBase = () => [115, 140, 165][tramo()] * (suave ? 0.88 : 1);
+  const velBase = () => [85, 100, 115][tramo()] * (suave ? 0.9 : 1);
   const vel = () => velBase() * (S.turbo > 0 ? 1.5 : 1);
-  const cwTr = () => [30, 24, 19][tramo()] + (suave ? 8 : 0);
-  const viento = () => [0, 38, 72][tramo()] * (suave ? 0.5 : 1) * Math.sin(tiempo * 0.55);
+  const cwTr = () => [46, 40, 34][tramo()] + (suave ? 8 : 0);
+  const viento = () => [0, 12, 24][tramo()] * (suave ? 0.5 : 1) * Math.sin(tiempo * 0.55);
 
   function reiniciar() {
-    S = { y: 150, ammo: 1, vidas: suave ? 5 : 3, perdidas: 0, entregados: 0, combo: 0, puntos: 0, casas: [], globos: [], obst: [], poderes: [], regalos: [], parts: [],
+    S = { y: 150, ammo: 1, vidas: suave ? 6 : 5, perdidas: 0, entregados: 0, combo: 0, puntos: 0, casas: [], globos: [], obst: [], poderes: [], regalos: [], parts: [],
       inv: 1, escudo: false, iman: 0, turbo: 0, sigGlobo: 0.4, sigObs: 3, sigPod: 10, sigEst: 0, shake: 0, flash: 0, cd: 0, nieve: [], estrellas: [] };
     for (let i = 0; i < 70; i++) S.nieve.push({ x: azar(0, VW), y: azar(0, VH), v: azar(20, 70), r: azar(0.8, 2.4), l: Math.random() });
     for (let i = 0; i < 40; i++) S.estrellas.push([azar(0, VW), azar(0, 230), azar(0.6, 1.8)]);
@@ -57,7 +57,7 @@ G.escenas.regalos = { titulo: "Reparto navideño", montar(c) {
     const tt = Math.sqrt(2 * (k.top - y0) / GRAV), gx = SX + 8 + VX0 * tt + 0.5 * viento() * tt * tt, cx = k.x + k.ch - vel() * tt;
     return { dx: gx - cx, tt };
   }
-  const puede = (k) => { const r = predecir(k); return !!r && Math.abs(r.dx) <= k.cw / 2 - 2; };
+  const puede = (k) => { const r = predecir(k); return !!r && Math.abs(r.dx) <= k.cw / 2 + 4; };
 
   function soltar() {
     if (est !== "juega" || S.ammo < 1 || S.cd > 0) return;
@@ -114,7 +114,7 @@ G.escenas.regalos = { titulo: "Reparto navideño", montar(c) {
   // ---- HUD (solo iconos y números) ----
   let hudPrev = "";
   function hud(fuerza) {
-    const max = suave ? 5 : 3;
+    const max = suave ? 6 : 5;
     const k = S.vidas + "|" + S.entregados + "|" + S.combo + "|" + S.ammo + "|" + max;
     if (!fuerza && k === hudPrev) return; hudPrev = k;
     $("#r2-vidas").innerHTML = Array.from({ length: max }, (_, i) => '<span class="vida-r' + (i < S.vidas ? "" : " off") + '">' + ic("paw") + "</span>").join("");
@@ -134,8 +134,8 @@ G.escenas.regalos = { titulo: "Reparto navideño", montar(c) {
     S.casas.forEach((k) => (k.x -= v * dt)); S.casas = S.casas.filter((k) => k.x + k.w > -50);
     const ult = S.casas[S.casas.length - 1]; if (!ult || ult.x + ult.w < VW + 60) casa();
     // generadores
-    S.sigGlobo -= dt; if (S.sigGlobo <= 0) { S.sigGlobo = suave ? 1.7 : 2.3; if (S.ammo + S.globos.length < 3) S.globos.push({ x: VW + 30, y: azar(60, 235), vx: -v * 0.85, f: Math.random() * 6, c: Math.floor(Math.random() * COL.length) }); }
-    S.sigObs -= dt; if (S.sigObs <= 0) { S.sigObs = [2.6, 2, 1.5][tramo()] * azar(0.8, 1.2) * (suave ? 1.25 : 1); obstaculo(v); }
+    S.sigGlobo -= dt; if (S.sigGlobo <= 0) { S.sigGlobo = suave ? 1.2 : 1.6; if (S.ammo + S.globos.length < 3) S.globos.push({ x: VW + 30, y: azar(60, 235), vx: -v * 0.85, f: Math.random() * 6, c: Math.floor(Math.random() * COL.length) }); }
+    S.sigObs -= dt; if (S.sigObs <= 0) { S.sigObs = [4, 3.4, 2.8][tramo()] * azar(0.8, 1.2) * (suave ? 1.25 : 1); obstaculo(v); }
     S.sigPod -= dt; if (S.sigPod <= 0) { S.sigPod = azar(11, 16); S.poderes.push({ x: VW + 30, y: azar(70, 220), vx: -v * 0.9, k: ["iman", "turbo", "escudo"][Math.floor(Math.random() * 3)] }); }
     // globos
     S.globos.forEach((g) => {
@@ -168,8 +168,8 @@ G.escenas.regalos = { titulo: "Reparto navideño", montar(c) {
         const cx = k.x + k.ch;
         if (g.py < k.top && g.y >= k.top) {
           const d = Math.abs(g.x - cx);
-          if (d <= k.cw / 2) { g.fin = true; entregar(k, g); break; }
-          if (d <= k.cw / 2 + 4) { g.fin = true; fallar(g, k); break; }
+          if (d <= k.cw / 2 + 4) { g.fin = true; entregar(k, g); break; }
+          if (d <= k.cw / 2 + 9) { g.fin = true; fallar(g, k); break; }
         }
         if (g.x > k.x - 4 && g.x < k.x + k.w + 4 && g.y >= roofY(k, g.x)) { g.fin = true; fallar(g, k); break; }
       }

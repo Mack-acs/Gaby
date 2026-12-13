@@ -12,7 +12,7 @@ const DESTINO = {
   carillon: { n: "Las Campanas", i: "bell", t: ["magia", "calma"], p: "Una buena noticia va a sonar cuando menos la esperes.", d: "Ni una nota fallada. Tienes oído de artista y paciencia de santa." },
   ramo: { n: "El Ramo", i: "flower", t: ["luz", "mar"], p: "Vas a recibir un detalle sin motivo, de esos que hacen que el día cambie de color.", d: "Armaste un ramo enorme. Mereces uno de verdad, y más de uno." },
   memorama: { n: "La Memoria de las Estrellas", i: "moon", t: ["magia", "valentia"], p: "Vas a recordar este diciembre como uno de los buenos.", d: "Memoria de elefante y sonrisa de gato. Combinación peligrosa." },
-  trivia: { n: "La Astronauta", i: "rocket", t: ["valentia", "magia"], p: "Vas a aprender algo nuevo que te va a encantar, y lo vas a presumir con toda la razón.", d: "Casi todas bien. Eres lista, y eso se nota a kilómetros." },
+  trivia: { n: "La Astronauta", i: "rocket", t: ["valentia", "magia"], p: "Vas a aprender algo nuevo que te va a encantar, y lo vas a presumir con toda la razón.", d: "Casi todas bien. Con ese cerebro, el espacio te queda chico." },
   horoscopo: { n: "La Luna de Cáncer", i: "cancer", t: ["mar", "calma"], p: "El mar y la Luna están de tu lado en 2027. Y yo también, por si hacía falta.", d: "Leíste todos tus astros. Cáncer entero te aplaude." }
 };
 const TEMAS = {

@@ -13,7 +13,11 @@ G.escenas.luna = { titulo: "Defiende la Luna", montar(c) {
     '<p class="kicker centro">Minijuego</p><h2 class="centro">Defiende la Luna</h2>' +
     '<div class="lienzo luna-lz" id="l-caja"><canvas id="l-cv" width="' + W + '" height="' + H + '"></canvas>' +
     '<div class="velo" id="l-velo"><div class="glifo grande">' + ic("moon") + '</div><h3 id="l-tit">Defiende la Luna</h3>' +
-    '<p id="l-msg">Arrastra el dedo para mover al gatito astronauta. Dispara solo. No dejes pasar los meteoritos.</p><small id="l-sub">Toca para empezar</small></div></div>' +
+    '<p id="l-msg">Arrastra el dedo para mover al gatito. Dispara solo: tú solo esquiva y apunta.</p><small id="l-sub">Toca para empezar</small></div></div>' +
+    '<ul class="luna-guia"><li><i style="background:#7a5a8a"></i><span><b>Meteoritos grises:</b> destrúyelos antes de que lleguen abajo. Si tocan la Luna, baja su barra de energía (el arco de arriba). Si tocan al gatito, pierde una vida.</span></li>' +
+    '<li><i style="background:#9fe8ff"></i><span><b>Cometas azules:</b> son rápidos, pero con un disparo caen.</span></li>' +
+    '<li><i class="pw" style="border-color:#ff9ccf"></i><span><b>Círculos con borde de color:</b> son regalos. Atrápalos con el gatito: rosa = triple disparo, azul = escudo, estrella = limpia todo, morado = todo más lento.</span></li>' +
+    '<li><i style="background:#ff6aa8"></i><span><b>Sobrevive 3 oleadas</b> y vence al asteroide gruñón.</span></li></ul>' +
     '<div class="centro"><button class="btn" id="l-fin" hidden>' + ic("compass") + ' Volver al mapa</button><button class="btn sec" id="l-otra" hidden>' + ic("refresh") + " Jugar otra vez</button></div>";
   const cv = $("#l-cv"), g = cv.getContext("2d"), velo = $("#l-velo"), caja = $("#l-caja");
   let derrotas = G.sel.lunaDerrotas || 0, suave = derrotas >= 2;
@@ -29,7 +33,7 @@ G.escenas.luna = { titulo: "Defiende la Luna", montar(c) {
     suave = (G.sel.lunaDerrotas || 0) >= 2;
     nave = { x: W / 2, y: 400, inv: 0, esc: false }; tx = W / 2; ty = 400;
     balas = []; mets = []; pows = []; parts = []; jefe = null;
-    vidas = suave ? 5 : 3; vidasPerdidas = 0; moonE = 100; ola = 0; olaT = 0; spawnT = 1; puT = 9; disp = 0.2;
+    vidas = suave ? 6 : 4; vidasPerdidas = 0; moonE = 100; ola = 0; olaT = 0; spawnT = 1; puT = 9; disp = 0.2;
     triple = 0; lento = 0; shake = 0; flashW = 0; comboN = 0; comboT = 0; comboMax = 0; score = 0; kills = 0; boomT = 0; tiros = 0;
   }
   nueva();
@@ -53,10 +57,10 @@ G.escenas.luna = { titulo: "Defiende la Luna", montar(c) {
   // ---------- Creación de cosas ----------
   function poligono(r, n = 9) { const v = []; for (let i = 0; i < n; i++) v.push([Math.cos(i / n * 6.2832) * r * azar(0.82, 1.14), Math.sin(i / n * 6.2832) * r * azar(0.82, 1.14)]); return v; }
   function meteoro(tipo, x, y, vx, vy) {
-    const cfg = { s: [12, 1], m: [20, 3], l: [32, 7], c: [10, 1] }[tipo];
+    const cfg = { s: [12, 1], m: [20, 2], l: [30, 4], c: [10, 1] }[tipo];
     return { tipo, x, y, vx, vy, r: cfg[0], hp: cfg[1], max: cfg[1], rot: azar(0, 6), vr: azar(-1.5, 1.5), v: poligono(cfg[0]), flash: 0, cr: [azar(-0.4, 0.4) * cfg[0], azar(-0.4, 0.4) * cfg[0]] };
   }
-  const mult = () => ({ v: [1, 1.22, 1.45][Math.min(ola, 2)] * (suave ? 0.85 : 1), i: [1.0, 0.78, 0.58][Math.min(ola, 2)] * (suave ? 1.4 : 1) });
+  const mult = () => ({ v: [0.8, 0.95, 1.1][Math.min(ola, 2)] * (suave ? 0.85 : 1), i: [1.5, 1.2, 1.0][Math.min(ola, 2)] * (suave ? 1.4 : 1) });
   function spawn() {
     const w = Math.min(ola, 2), m = mult(), r = Math.random();
     const pc = [0.1, 0.18, 0.25][w], pl = [0.08, 0.15, 0.2][w], pm = [0.3, 0.38, 0.4][w];
@@ -68,7 +72,7 @@ G.escenas.luna = { titulo: "Defiende la Luna", montar(c) {
   function nuevoPow(x, y) { pows.push({ x, y, tipo: ["tri", "esc", "bom", "len"][Math.floor(Math.random() * 4)], vy: 55, t: 0 }); }
   function boom(x, y, col, n = 12, v = 140) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.2832, s = azar(30, v); parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: azar(0.35, 0.9), m: 0.9, col, r: azar(1.5, 3.6) }); } }
   function iniciarJefe() {
-    const max = suave ? 45 : 60;
+    const max = suave ? 22 : 30;
     jefe = { x: W / 2, y: -80, r: 54, hp: max, max, vivo: true, t: 0, pt: 2.2, pat: 0, flash: 0, v: poligono(54, 14), rot: 0 };
     mets.forEach((m) => boom(m.x, m.y, "#ffb3d9", 6)); mets = [];
   }
@@ -84,7 +88,7 @@ G.escenas.luna = { titulo: "Defiende la Luna", montar(c) {
     score += 10 * (1 + Math.floor(comboN / 5));
     if (comboN % 5 === 0) { G.sfx.ok(); boom(nave.x, nave.y, "#ffe08a", 16, 170); G.vibrar(20); } else G.sfx.nota(comboN);
     if (m.tipo === "l") { mets.push(meteoro("s", m.x - 10, m.y, -80, Math.max(m.vy, 60)), meteoro("s", m.x + 10, m.y, 80, Math.max(m.vy, 60))); shake = Math.max(shake, 5); }
-    if (!sinDrop && m.tipo !== "c" && Math.random() < 0.09) nuevoPow(m.x, m.y);
+    if (!sinDrop && m.tipo !== "c" && Math.random() < 0.14) nuevoPow(m.x, m.y);
   }
   function pasoPow(p) {
     G.sfx.magia(); G.vibrar(25); boom(p.x, p.y, "#fff", 12);
@@ -136,12 +140,12 @@ G.escenas.luna = { titulo: "Defiende la Luna", montar(c) {
       shake = Math.max(shake, 6); if (boomT <= 0) victoria(); return;
     }
     // disparo
-    disp -= dt; if (disp <= 0) { disparar(); disp = triple > 0 ? 0.2 : 0.24; }
+    disp -= dt; if (disp <= 0) { disparar(); disp = triple > 0 ? 0.11 : 0.14; }
     // oleadas y jefe
     if (!jefe) { olaT += dt; if (olaT >= DUR_OLA) { olaT = 0; ola++; flashW = 0.35; if (ola >= 3) iniciarJefe(); } }
     const m = mult();
     spawnT -= dt; if (spawnT <= 0 && (!jefe || jefe.vivo)) { if (!jefe || mets.length < 5) spawn(); spawnT = (jefe ? 2.3 : m.i) * azar(0.8, 1.2); }
-    puT -= dt; if (puT <= 0) { nuevoPow(azar(30, W - 30), -20); puT = azar(14, 20); }
+    puT -= dt; if (puT <= 0) { nuevoPow(azar(30, W - 30), -20); puT = azar(9, 13); }
     // balas
     balas.forEach((b) => { b.x += b.vx * dt; b.y += b.vy * dt; }); balas = balas.filter((b) => b.y > -10 && b.x > -10 && b.x < W + 10);
     // meteoritos
@@ -165,9 +169,9 @@ G.escenas.luna = { titulo: "Defiende la Luna", montar(c) {
         mets.splice(mets.indexOf(q), 1); boom(q.x, q.y, "#ffb98a", 10); perderVida(); if (est !== "juega") return; continue;
       }
       if (q.y + q.r * 0.6 > MOON_Y) {
-        mets.splice(mets.indexOf(q), 1); moonE -= q.tipo === "l" ? 25 : q.tipo === "m" ? 14 : q.tipo === "c" ? 10 : 8;
+        mets.splice(mets.indexOf(q), 1); moonE -= q.tipo === "l" ? 14 : q.tipo === "m" ? 8 : q.tipo === "c" ? 6 : 4;
         boom(q.x, MOON_Y, "#ffb98a", 10); shake = Math.max(shake, 7); G.sfx.error(); G.vibrar(25);
-        if (moonE <= 0) { moonE = 60; perderVida(); if (est !== "juega") return; }
+        if (moonE <= 0) { moonE = 100; perderVida(); if (est !== "juega") return; }
       }
     }
     // power-ups
@@ -177,7 +181,7 @@ G.escenas.luna = { titulo: "Defiende la Luna", montar(c) {
     // jefe
     if (jefe && jefe.vivo) {
       jefe.t += dt; jefe.rot += dt * 0.4; if (jefe.flash > 0) jefe.flash -= dt;
-      if (jefe.y < 95) jefe.y += 60 * dt; else { jefe.x = W / 2 + Math.sin(jefe.t * 0.9) * 110; jefe.pt -= dt; if (jefe.pt <= 0) { patronJefe(); jefe.pt = suave ? 3.4 : 2.7; } }
+      if (jefe.y < 95) jefe.y += 60 * dt; else { jefe.x = W / 2 + Math.sin(jefe.t * 0.9) * 110; jefe.pt -= dt; if (jefe.pt <= 0) { patronJefe(); jefe.pt = suave ? 4.2 : 3.4; } }
       if (jefe.hp <= 0) { jefe.vivo = false; est = "boom"; boomT = 1.9; mets.forEach((q) => boom(q.x, q.y, "#ffb3d9", 6)); mets = []; G.sfx.magia(); G.vibrar([60, 40, 90]); flashW = 0.8; }
     }
   }
@@ -251,7 +255,7 @@ G.escenas.luna = { titulo: "Defiende la Luna", montar(c) {
   }
   function dibujarHud() {
     // vidas: cabecitas de gato
-    const total = suave ? 5 : 3;
+    const total = suave ? 6 : 4;
     for (let i = 0; i < total; i++) { g.globalAlpha = i < vidas ? 1 : 0.22; const x = 18 + i * 24, y = 20; g.fillStyle = "#f4efff"; g.beginPath(); g.arc(x, y, 8, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - 8, y - 3); g.lineTo(x - 6, y - 13); g.lineTo(x - 1, y - 7); g.fill(); g.beginPath(); g.moveTo(x + 8, y - 3); g.lineTo(x + 6, y - 13); g.lineTo(x + 1, y - 7); g.fill(); g.fillStyle = "#2b1362"; g.beginPath(); g.arc(x - 3, y, 1.6, 0, 7); g.arc(x + 3, y, 1.6, 0, 7); g.fill(); }
     g.globalAlpha = 1;
     // oleadas: tres puntos y una estrella para el jefe

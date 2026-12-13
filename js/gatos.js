@@ -5,7 +5,7 @@ G.escenas.gatos = { titulo: "Gatitos", montar(c) {
   const CATS = [
     ["Michi Saturno", "Dice que tienes la sonrisa más bonita del sistema solar. Los anillos están de acuerdo."],
     ["Luna", "Te encontró rápido porque brillas. No es exageración, es astronomía."],
-    ["Sir Bigotes", "Aprobó tu perfil con cuatro patitas arriba: lista, divertida y con muy buen gusto."],
+    ["Sir Bigotes", "Aprobó tu perfil con cuatro patitas arriba: divertida y con muy buen gusto."],
     ["Copito", "Se acurrucó contigo porque sabe elegir a las personas bonitas, por fuera y por dentro."],
     ["Galleta", "Dice que haces reír a cualquiera y que ya era hora de que alguien te lo recordara."],
     ["Miau Navideño", "Pidió un deseo de Navidad: que sigas siendo así de auténtica. Y que haya atún."],

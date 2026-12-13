@@ -19,7 +19,10 @@ G.listo = (id, ext = {}) => {
   if (nueva) setTimeout(() => G.mostrarCarta(id), reducido ? 300 : 1700);
   else if (dor && antes === 1) G.aviso("Tu carta ahora es dorada");
 };
-G.mostrarCarta = (id) => {
+// Cola de ventanas: la carta y el pergamino nunca aparecen una encima de la otra.
+G._cola = (fn) => { if (document.querySelector(".modal-e, .modal-perg")) setTimeout(() => G._cola(fn), 500); else fn(); };
+G.mostrarCarta = (id) => { G._cola(() => G._carta(id)); };
+G._carta = (id) => {
   const d = typeof DESTINO !== "undefined" && DESTINO[id]; if (!d || document.querySelector(".modal-e")) return;
   const dor = (G.sel.cartas || {})[id] === 2, tema = TEMAS[d.t[dor ? 1 : 0]], tot = Object.keys(G.sel.cartas || {}).length;
   const mo = el("div", "modal-e", '<div class="modal-i carta-d' + (dor ? " dorada" : "") + '"><span class="kicker">' + (dor ? "Carta dorada" : "Carta del destino") + '</span><div class="glifo grande">' + ic(d.i) + "</div><h3>" + d.n + '</h3><span class="chip">Tema: ' + tema.n + "</span><p>" + d.p + "</p>" + (dor ? '<p class="extra-d">' + d.d + "</p>" : "") + "<small>Cartas juntadas: " + tot + " de " + Object.keys(DESTINO).length + " · toca para seguir</small></div>");
@@ -104,7 +107,9 @@ G.ir = (id) => {
 // Pergamino: carta enrollada que se abre al terminar un juego con los mensajes que ganó (nada de mensajes durante el juego).
 G.pergamino = (titulo, mensajes, cierre) => {
   if (!mensajes || !mensajes.length) { cierre && cierre(); return; }
-  document.querySelectorAll(".modal-perg").forEach((m) => m.remove());
+  G._cola(() => G._perg(titulo, mensajes, cierre));
+};
+G._perg = (titulo, mensajes, cierre) => {
   const mo = el("div", "modal-perg", '<div class="perg"><div class="rollo arriba"></div><div class="hoja"><span class="kicker">' + (titulo || "Para ti") + '</span>' +
     mensajes.map((t) => '<p class="m-perg">' + t + "</p>").join('<span class="sep-perg">' + ICONOS.star + "</span>") +
     '<div class="sello-perg">' + ic("star") + '</div><div class="centro"><button class="btn" id="pg-ok">Guardar en el corazón de la noche</button></div></div><div class="rollo abajo"></div></div>');
