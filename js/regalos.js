@@ -3,21 +3,18 @@
 G.escenas.regalos = { titulo: "Reparto navideño", montar(c) {
   const VW = 360, VH = 420, SUELO = 372, META = 15, SX = 92, GRAV = 700, VX0 = 30;
   const CUMPLIDOS = [
-    NOMBRE + ", entregaste los 15 regalos con puntería y buen humor. Así se reparte la Navidad.",
-    "Eres de esas personas que convierten una idea absurda, como un gato en un trineo volador, en el mejor plan del día.",
-    "Tu risa se contagia. A donde llegas, el ambiente mejora, y creo que ni te das cuenta.",
-    "Se nota a leguas que eres muy linda. Combinación peligrosa, pero de la buena.",
-    "Deseo de Navidad: que te llegue todo lo bonito que tú repartes sin esfuerzo."
+    "En el Polo Norte hubo un problema grave: el trineo se quedó sin repartidor justo la noche de Navidad. Santa buscó en todos los mapas a alguien con buen pulso, buen humor y suficiente cariño para entregar quince regalos sin que se cayera ni uno.",
+    "El primer nombre de la lista fue el tuyo, " + NOMBRE + ". Los renos votaron a favor sin dudarlo, los duendes dijeron que ya te conocían de oídas, y alguien comentó que una persona que hace reír a todos y se ve así de linda seguro iba a repartir bien.",
+    "Y repartiste. Chimenea por chimenea, con puntería y con una sonrisa, hasta que no quedó ni un regalo en el trineo. Santa anotó una sola cosa en su libreta, al margen: que este año el mejor regalo no iba en ninguna caja, y que lo estaba entregando una gatita astronauta que se llama como tú."
   ];
   c.innerHTML =
     '<p class="kicker centro">Minijuego</p><h2 class="centro">Reparto navideño</h2>' +
     '<p class="sub centro">Arrastra para subir y bajar, atrapa globos con regalos y suéltalos en las chimeneas.</p>' +
     '<div class="lienzo" id="r2-caja"><canvas id="r2-cv" width="' + VW + '" height="' + VH + '"></canvas>' +
     '<div class="hud-r"><span id="r2-vidas"></span><span id="r2-cont"></span><span id="r2-mun"></span></div>' +
-    '<div class="velo" id="r2-velo"><div class="glifo grande">' + ic("gift") + '</div><h3 id="r2-tit">Reparto navideño</h3><p id="r2-msg">Entrega 15 regalos. Esquiva pájaros, nubes y drones.</p><small id="r2-sub">Toca para empezar</small></div></div>' +
-    '<div class="centro"><button class="btn-soltar" id="r2-soltar" aria-label="Soltar regalo">' + ic("gift") + "<span>Soltar</span></button></div>" +
-    '<p class="sub centro peq">También funciona con las flechas arriba y abajo, y la barra espaciadora para soltar.</p>' +
-    '<div class="centro"><button class="btn" id="r2-fin" hidden>' + ic("compass") + " Volver al mapa</button></div>";
+    '<div class="velo" id="r2-velo"><div class="glifo grande">' + ic("gift") + '</div><h3 id="r2-tit">Reparto navideño</h3><p id="r2-msg">Entrega 15 regalos. Arrastra para subir y bajar, y toca la pantalla para soltar un regalo en la chimenea. Esquiva pájaros, nubes y drones.</p><small id="r2-sub">Toca para empezar</small></div></div>' +
+    '<p class="sub centro peq">Toca la pantalla para soltar un regalo. Arrastra el dedo para subir o bajar. En computadora: flechas y espacio.</p>' +
+    '<div class="centro"><button class="btn" id="r2-otra" hidden>' + ic("refresh") + ' Jugar otra vez</button><button class="btn sec" id="r2-fin" hidden>' + ic("compass") + " Volver al mapa</button></div>";
 
   const cv = $("#r2-cv"), x = cv.getContext("2d"), velo = $("#r2-velo"), caja = $("#r2-caja");
   let S, est = "espera", raf, ultimo = 0, tiempo = 0, scroll = 0, relojes = [], objY = 150, dios = false;
@@ -83,24 +80,28 @@ G.escenas.regalos = { titulo: "Reparto navideño", montar(c) {
   function perder() {
     est = "fin"; derrotas++; G.sel.regDerrotas = derrotas; G.guardar(); if (derrotas >= 2) suave = true;
     $("#r2-tit").textContent = "Se acabó el viaje"; $("#r2-msg").textContent = "Entregaste " + S.entregados + " de " + META + " regalos." + (suave ? " Ahora hay más vidas y chimeneas más grandes." : "");
-    $("#r2-sub").textContent = "Toca para reintentar"; t(() => { velo.hidden = false; }, 500);
+    $("#r2-sub").textContent = "Toca para reintentar"; t(() => { velo.hidden = false; $("#r2-fin").hidden = false; $("#r2-otra").hidden = false; }, 500);
   }
   function ganar() {
     est = "gana"; G.sfx.magia(); G.lluvia(36); G.vibrar([40, 30, 40]);
     t(() => {
       $("#r2-tit").textContent = "Reparto completo"; $("#r2-msg").textContent = "Entregaste los " + META + " regalos."; $("#r2-sub").textContent = S.perdidas === 0 ? "Sin perder ninguna vida" : "";
-      velo.hidden = false; $("#r2-fin").hidden = false;
+      velo.hidden = false; $("#r2-fin").hidden = false; $("#r2-otra").hidden = false;
       G.pergamino("Para " + NOMBRE, CUMPLIDOS, () => { G.listo("regalos", { dorada: S.perdidas === 0 }); G.premio("regalos"); });
     }, 1300);
   }
   function comenzar() {
     if (est === "espera") { reiniciar(); est = "juega"; velo.hidden = true; ultimo = performance.now(); }
-    else if (est === "fin" && !velo.hidden) { reiniciar(); est = "juega"; velo.hidden = true; ultimo = performance.now(); }
+    else if (est === "fin" && !velo.hidden) { $("#r2-fin").hidden = true; $("#r2-otra").hidden = true; reiniciar(); est = "juega"; velo.hidden = true; ultimo = performance.now(); }
   }
 
   // ---- Controles ----
   const mover = (e) => { const r = cv.getBoundingClientRect(); objY = clamp((e.clientY - r.top) / r.height * VH - 6, 50, 240); };
-  caja.addEventListener("pointermove", mover); caja.addEventListener("pointerdown", (e) => { mover(e); if (est === "espera") comenzar(); });
+  let presion = false, px0 = 0, py0 = 0, mov = 0;
+  caja.style.touchAction = "none";
+  caja.addEventListener("pointermove", (e) => { if (presion) mov = Math.max(mov, Math.hypot(e.clientX - px0, e.clientY - py0)); if (presion || e.pointerType === "mouse") mover(e); });
+  caja.addEventListener("pointerdown", (e) => { presion = true; px0 = e.clientX; py0 = e.clientY; mov = 0; mover(e); if (est === "espera") comenzar(); else if (est === "juega") soltar(); });
+  addEventListener("pointerup", () => { presion = false; });
   velo.addEventListener("pointerdown", () => { if (est === "fin") t(comenzar, 0); });
   const kd = (e) => {
     if (e.key === "ArrowUp") { tecla.u = true; e.preventDefault(); if (est === "espera") comenzar(); }
@@ -109,7 +110,6 @@ G.escenas.regalos = { titulo: "Reparto navideño", montar(c) {
   };
   const ku = (e) => { if (e.key === "ArrowUp") tecla.u = false; else if (e.key === "ArrowDown") tecla.d = false; };
   addEventListener("keydown", kd); addEventListener("keyup", ku);
-  const bs = $("#r2-soltar"); bs.addEventListener("pointerdown", (e) => { e.preventDefault(); soltar(); });
 
   // ---- HUD (solo iconos y números) ----
   let hudPrev = "";
@@ -120,7 +120,6 @@ G.escenas.regalos = { titulo: "Reparto navideño", montar(c) {
     $("#r2-vidas").innerHTML = Array.from({ length: max }, (_, i) => '<span class="vida-r' + (i < S.vidas ? "" : " off") + '">' + ic("paw") + "</span>").join("");
     $("#r2-cont").innerHTML = ic("gift") + " " + S.entregados + " / " + META + (S.combo >= 2 ? ' <b class="combo-r">x' + Math.min(5, S.combo) + "</b>" : "");
     $("#r2-mun").innerHTML = '<span class="mun-r">' + Array.from({ length: 3 }, (_, i) => '<span class="' + (i < S.ammo ? "on" : "") + '">' + ic("gift") + "</span>").join("") + "</span>";
-    bs.classList.toggle("vacio", S.ammo < 1);
   }
 
   // ---- Lógica ----
@@ -310,6 +309,7 @@ G.escenas.regalos = { titulo: "Reparto navideño", montar(c) {
   }
   reiniciar(); raf = requestAnimationFrame(bucle);
   $("#r2-fin").addEventListener("click", () => G.ir("mapa"));
+  $("#r2-otra").addEventListener("click", () => { reiniciar(); est = "juega"; velo.hidden = true; ultimo = performance.now(); $("#r2-fin").hidden = true; $("#r2-otra").hidden = true; });
   G.dbg = {
     get S() { return S; }, get est() { return est; }, soltar, puede, predecir, set dios(v) { dios = v; }, setY(v) { objY = v; }, get suave() { return suave; }, golpe,
     forzarObst() { S.obst.push({ t: "nube", x: SX, y: S.y, y0: S.y, vx: 0, r: 24 }); }

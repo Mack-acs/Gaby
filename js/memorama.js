@@ -2,6 +2,11 @@
 // Cada pareja acertada regala un cumplido.
 G.escenas.memorama = { titulo: "Memorama", montar(c) {
   const ICONOS_P = ["star", "moon", "cat", "planet", "shell", "dragon", "bottle", "wave"];
+  const HISTORIA = [
+    "Cuenta una leyenda que, la noche en que alguien aprende a sonreír de verdad, el cielo guarda una estrella nueva. Esta noche, mientras volteabas cartas, las estrellas hicieron cuentas y se dieron cuenta de que les sobraban las de este diciembre: todas querían ser parte de tu constelación.",
+    "Discutieron un buen rato. Unas decían que debía llamarse la constelación de la risa; otras, la de las preguntas raras que hacen interesante cualquier plática; las más viejitas insistían en la de la buena energía, esa que se pega sin que uno se dé cuenta. Al final ganó una idea más sencilla: la constelación de " + NOMBRE + ".",
+    "Así que si algún día levantas la mirada y ves un grupito de estrellas que brilla un poquito más que las demás, ya sabes quién es. Y si alguien te pregunta por qué brillan así, puedes decirle que se parecen a ti."
+  ];
   const CUMPLIDOS = [
     "Tienes una sonrisa de esas que arreglan el día.",
     "Eres de las personas más lindas que he conocido, y no es exageración.",
@@ -103,10 +108,10 @@ G.escenas.memorama = { titulo: "Memorama", montar(c) {
   function victoria() {
     const dorada = fallosTotal < 8;
     G.listo("memorama", { dorada }); G.premio("memorama"); G.lluvia(34);
-    grid.innerHTML = ""; grid.className = ""; $("#m-ronda").textContent = "Memorama completo"; $("#m-guia").textContent = "Ganaste " + ganados.length + " mensajes. Aquí están todos.";
+    grid.innerHTML = ""; grid.className = ""; $("#m-ronda").textContent = "Memorama completo"; $("#m-guia").textContent = "Lo lograste. Mira el pergamino.";
     cump.innerHTML = "<span>" + (dorada ? "Memoria impecable: carta dorada." : "Lo lograste.") + "</span>"; cump.className = "memo-cumplido nuevo combo";
-    $("#m-fin").innerHTML = '<div class="tarjeta ramo-final"><span class="kicker">' + fallosTotal + " fallos en total</span><h3>Lo que las estrellas dicen de ti</h3><ul class='memo-lista'>" + ganados.map((g) => "<li>" + g + "</li>").join("") + '</ul><div class="centro"><button class="btn" id="m-vm">' + ic("compass") + ' Volver al mapa</button><button class="btn sec" id="m-otra">' + ic("refresh") + " Jugar otra vez</button></div></div>";
-    setTimeout(() => G.pergamino("Lo que las estrellas dicen de ti", ganados), 1500);
+    $("#m-fin").innerHTML = '<div class="tarjeta ramo-final"><span class="kicker">' + fallosTotal + ' fallos en total</span><h3>Lo que las estrellas dicen de ti</h3><p>Las estrellas ya dijeron lo suyo.</p><div class="centro"><button class="btn" id="m-vm">' + ic("compass") + ' Volver al mapa</button><button class="btn sec" id="m-otra">' + ic("refresh") + " Jugar otra vez</button></div></div>";
+    setTimeout(() => G.pergamino("La constelación de " + NOMBRE, HISTORIA), 1500);
     $("#m-vm").addEventListener("click", () => G.ir("mapa"));
     $("#m-otra").addEventListener("click", () => { ronda = 1; fallosTotal = 0; ganados = []; orden = baraja(CUMPLIDOS); siguienteCump = 0; empezarRonda(); });
   }

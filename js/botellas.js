@@ -1,5 +1,10 @@
 // Botellas al mar: juego de pesca. Toca el mar para lanzar el anzuelo, atrapa las 5 botellas brillantes,
 // esquiva medusas y botas viejas. 3 vidas y tiempo límite. Cada botella trae un cumplido y una pregunta.
+const HISTORIA_B = [
+  "Dicen que las botellas no llegan a la orilla por casualidad. Esta noche el mar juntó cinco, las empujó con paciencia hasta donde estabas y esperó a que las atraparas, porque cada una traía un pedacito de la misma carta.",
+  "Adentro no había un mapa ni un tesoro. Había la descripción de una chica que entra a un lugar y lo cambia sin proponérselo, que hace preguntas raras y vuelve interesante cualquier plática, y cuya risa se contagia hasta a quien venía de mal humor.",
+  "El mar la leyó completa antes de mandártela, y al final le agregó una línea de su propia cosecha: que en todas sus mareas ha visto pocas personas tan lindas por fuera y tan buenas por dentro. Después se fue, como hace siempre, sin esperar que le dieran las gracias."
+];
 const CUMPLIDOS_BOT = [
   "Hay personas que entran a un lugar y el ambiente cambia. Tú eres de esas, y lo mejor es que no lo haces a propósito.",
   "Eres muy linda, Gaby. Y lo digo sin exagerar: de las que uno voltea a ver dos veces.",
@@ -79,7 +84,7 @@ G.escenas.botellas = { titulo: "Botellas al mar", montar(c) {
     $("#b-tit").textContent = "¡Pesca completa!";
     $("#b-msg").textContent = "Atrapaste las 5 botellas con " + vidas + (vidas === 1 ? " vida" : " vidas") + " y " + estrellas + " estrellas de mar. Quedaron " + Math.ceil(restante) + " segundos en el reloj." + (dorada ? " Sin una sola picadura: carta dorada." : "");
     $("#b-sub").textContent = ""; velo.hidden = false; $("#b-fin").hidden = false; $("#b-guia").textContent = "Todas las botellas están a salvo.";
-    setTimeout(() => G.pergamino("Los mensajes de las botellas", ganadasB), 1800);
+    setTimeout(() => G.pergamino("La carta del mar", HISTORIA_B), 1800);
   }
 
   const ganadasB = [];

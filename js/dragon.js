@@ -16,7 +16,12 @@ G.escenas.dragon = { titulo: "Dragón de la playa", montar(c) {
   const cv = $("#j-cv"), x = cv.getContext("2d"), velo = $("#j-velo");
   let m, msgs, crabs, estrellas, parts, bote, p, est = "espera", cam = 0, vidas, gameovers = 0, suave = false, check = false;
   let raf, ultimo = 0, acum = 0, tiempo = 0, buf = 0, coyote = 0, salto = false, relojes = [], recogidas = 0, bonus = 0, totalBloques = 0, vencidos = 0, muertes = 0;
-  const K = { izq: false, der: false }, mensajesD = [], EXTRA_D = ["Llegar al faro con esa calma es de admirarse. Y de aplaudirse.", "Eres de las personas que se caen, se ríen y vuelven a intentar. Eso se nota y se aprecia.", "Si el juego tuviera un premio a la más linda del faro, ya tendrías la corona."];
+  const HISTORIA_D = [
+      "Hace mucho, en una playa donde el viento hablaba, vivía un faro que llevaba años apagado. Decían que solo se encendería cuando llegara alguien con la valentía de cruzar la arena, los cangrejos y las rocas sin perder las ganas de reírse en el camino.",
+      "Esta noche llegaste tú. Saltaste, te caíste, te volviste a levantar, y cada vez que alguien miraba, estabas sonriendo. El faro lo vio desde lejos y se encendió antes de que tocaras la puerta, porque no hacía falta más pruebas.",
+      "Dicen que desde entonces su luz es de un color raro, entre morado y rosa. Los pescadores del pueblo no saben por qué, pero el dragón de la playa sí: es el color de alguien que se atreve a cosas, que lo hace con estilo y que además es muy fácil de querer."
+    ];
+    const K = { izq: false, der: false }, mensajesD = [], EXTRA_D = ["Llegar al faro con esa calma es de admirarse. Y de aplaudirse.", "Eres de las personas que se caen, se ríen y vuelven a intentar. Eso se nota y se aprecia.", "Si el juego tuviera un premio a la más linda del faro, ya tendrías la corona."];
   const fondo = []; for (let i = 0; i < 50; i++) fondo.push([azar(0, VW), azar(0, 200), azar(0.6, 1.8)]);
   const t = (f, ms) => { const r = setTimeout(f, ms); relojes.push(r); return r; };
 
@@ -129,7 +134,7 @@ G.escenas.dragon = { titulo: "Dragón de la playa", montar(c) {
       $("#j-tit").textContent = "¡Llegaste al faro!";
       $("#j-msg").textContent = "Juntaste " + tot + " de " + (estrellas.length + totalBloques) + " estrellas" + (tot === estrellas.length + totalBloques ? " (todas, qué nivel)." : ".") + " La luz estaba prendida solo para ti.";
       $("#j-sub").textContent = vencidos + " cangrejos vencidos"; velo.hidden = false; $("#j-fin").hidden = false;
-      const lista = [...new Set(mensajesD)]; EXTRA_D.forEach((x) => { if (lista.length < 4) lista.push(x); }); setTimeout(() => G.pergamino("Mensajes del camino al faro", lista), 900);
+      setTimeout(() => G.pergamino("La leyenda del faro", HISTORIA_D), 900);
     }, 1500);
   }
 

@@ -2,6 +2,11 @@
 // luciérnagas que recargan y un tiempo límite. Si pierde, todo se reinicia.
 G.escenas.gatos = { titulo: "Gatitos", montar(c) {
   const TOTAL = 8, TIEMPO = 70;
+  const HISTORIA_G = [
+    "Esa noche, en la azotea más oscura de la ciudad, los gatitos hicieron una junta de emergencia. Había un solo punto en la agenda: la chica de la linterna que los había encontrado a todos sin asustarse ni una vez.",
+    "Michi Saturno pidió la palabra y dijo que nunca había visto una sonrisa tan bonita en todo el sistema solar. Sir Bigotes, que es muy serio, aprobó el comentario con las cuatro patitas. Copito aseguró que solo se acurruca con gente que lo merece, y que contigo lo hizo sin pensarlo dos veces.",
+    "Don Misterio, que casi nunca habla, se levantó al final y dijo algo corto: que hay personas que dejan huella, y que los gatos lo notan primero. Hubo aplausos, ronroneos y una votación unánime. Desde hoy eres gata honoraria de la azotea, con todos los derechos y con atún incluido."
+  ];
   const CATS = [
     ["Michi Saturno", "Dice que tienes la sonrisa más bonita del sistema solar. Los anillos están de acuerdo."],
     ["Luna", "Te encontró rápido porque brillas. No es exageración, es astronomía."],
@@ -138,7 +143,7 @@ G.escenas.gatos = { titulo: "Gatitos", montar(c) {
   function ganar() {
     est = "fin"; limpiar(); esc.classList.add("luz-total"); const dor = tiempo > 25 || perdidas === 0;
     G.listo("gatos", { dorada: dor }); G.premio("gatos"); G.sfx.magia(); G.lluvia(24); $("#g-fin").hidden = false;
-    setTimeout(() => G.pergamino("Lo que opinan los gatitos de ti", [...hallado].map((g) => CATS[g][0] + ": " + CATS[g][1])), 2600);
+    setTimeout(() => G.pergamino("La junta de los gatitos", HISTORIA_G), 2600);
     setTimeout(() => {
       mostrarVelo('<div class="glifo grande">' + ic("cat") + '</div><h3>Los 8 están a salvo</h3><p>Terminaste con ' + Math.ceil(tiempo) + " s de sobra y " + vidas + (vidas === 1 ? " vida" : " vidas") + '. Tienes ojo de gata, ' + NOMBRE + ': se nota que los gatitos te buscan a ti.' + (dor ? " Tu carta salió dorada." : "") + '</p><button class="btn sec" id="g-otra">' + ic("refresh") + ' Jugar otra vez</button>');
       $("#g-otra").addEventListener("pointerdown", (e) => { e.stopPropagation(); reiniciar(); velo.hidden = true; est = "juega"; ultimo = performance.now(); });

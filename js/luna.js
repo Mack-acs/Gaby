@@ -3,11 +3,9 @@
 G.escenas.luna = { titulo: "Defiende la Luna", montar(c) {
   const W = 360, H = 520, MOON_Y = H - 80, MCX = W / 2, MCY = H + 150, MR = 230, DUR_OLA = 25;
   const MENSAJES = [
-    "Defendiste la Luna sin soltar el dedo y con muy buena puntería. Te lo digo en serio, " + NOMBRE + ": eres talentosa.",
-    "Con esa calma y esa puntería, hasta los meteoritos te respetan. Y la verdad, a mí también me caes de maravilla.",
-    "La Luna manda en tu signo y hoy se lo devolviste con intereses. Qué buen equipo hacen.",
-    "Tienes una mezcla rarísima y muy bonita: eres tierna, graciosa y valiente al mismo tiempo.",
-    "Se nota que eres linda por dentro y por fuera. Que nadie te haga dudarlo en 2027."
+    "La Luna lleva siglos mirando la Tierra y casi nunca pide nada. Esa noche, cuando empezó la lluvia de meteoritos, sí pidió una cosa: que alguien con buena puntería y mucha calma la cuidara hasta el amanecer.",
+    "El cielo entero se puso de acuerdo en un nombre. Dijeron que tú, " + NOMBRE + ", eras perfecta para el trabajo: valiente sin presumir, graciosa incluso bajo presión, y con ese talento raro de hacer que todo parezca menos grave cuando estás cerca.",
+    "Cuando el último meteorito se hizo polvo de estrellas, la Luna brilló un poco más fuerte, como quien sonríe. Y se dice que, desde entonces, si en una noche de diciembre sientes que alguien te mira con cariño desde arriba, no es tu imaginación: es ella, dándote las gracias."
   ];
   c.innerHTML =
     '<p class="kicker centro">Minijuego</p><h2 class="centro">Defiende la Luna</h2>' +
