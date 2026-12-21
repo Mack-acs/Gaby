@@ -9,7 +9,7 @@ const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ---- Progreso guardado (si el navegador no deja, todo sigue funcionando) ----
 function guardar() { try { localStorage.setItem("gaby-lectura", JSON.stringify({ h: [...G.hechas], s: G.sel, r: G.resp, i: [...G.insig], v: [...G.vistas] })); } catch (e) {} }
-function cargar() { try { const d = JSON.parse(localStorage.getItem("gaby-lectura") || "null"); if (d) { d.h.forEach((x) => G.hechas.add(x)); Object.assign(G.sel, d.s); G.resp = d.r || []; (d.i || []).forEach((x) => G.insig.add(x)); (d.v || []).forEach((x) => G.vistas.add(x)); } } catch (e) {} }
+function cargar() { try { if (/[?&]nuevo\b/.test(location.search)) { localStorage.removeItem("gaby-lectura"); history.replaceState(null, "", location.pathname); } const d = JSON.parse(localStorage.getItem("gaby-lectura") || "null"); if (d) { d.h.forEach((x) => G.hechas.add(x)); Object.assign(G.sel, d.s); G.resp = d.r || []; (d.i || []).forEach((x) => G.insig.add(x)); (d.v || []).forEach((x) => G.vistas.add(x)); } } catch (e) {} }
 // Marca una estación como terminada y entrega su carta del destino (dorada si se jugó muy bien).
 G.listo = (id, ext = {}) => {
   const nueva = !G.hechas.has(id), dor = !!ext.dorada; G.sel.cartas = G.sel.cartas || {};
