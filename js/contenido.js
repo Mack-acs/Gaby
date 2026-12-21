@@ -123,7 +123,7 @@ const INSIGNIAS = {
   trivia: { n: "Astronauta", i: "rocket", d: "Terminaste la trivia sin perder todas las vidas." },
   regalos: { n: "Repartidora navideña", i: "gift", d: "Repartiste todos los regalos de la noche." },
   ramo: { n: "Florista cósmica", i: "flower", d: "Armaste un ramo y leíste todos sus mensajes." },
-  secreto: { n: "Curiosa", i: "sparkle", d: "Encontraste el secreto escondido en el mapa." },
+  secreto: { n: "Curiosa", i: "sparkle", d: "Encontraste el secreto escondido en el mapa.", h: "Pista: en el mapa, el título tiene más curiosidad de la que parece. Prueba tocarlo varias veces." },
   completa: { n: "Lectura completa", i: "star", d: "Abriste los tres sobres de la predicción." }
 };
 // Cartas secretas del tarot: se desbloquean al ganar una insignia.

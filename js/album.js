@@ -27,7 +27,7 @@ G.escenas.album = { titulo: "Mi colección", montar(c) {
   });
   ins.forEach((k) => {
     const i = INSIGNIAS[k], ok = G.insig.has(k);
-    $("#al-i").appendChild(el("div", "insig" + (ok ? " ok" : ""), '<span class="med">' + ic(ok ? i.i : "lock") + "</span><b>" + i.n + "</b><small>" + i.d + "</small>"));
+    $("#al-i").appendChild(el("div", "insig" + (ok ? " ok" : ""), '<span class="med">' + ic(ok ? i.i : "lock") + "</span><b>" + i.n + "</b><small>" + (ok ? i.d : i.h || i.d) + "</small>"));
   });
   $("#al-vm").addEventListener("click", () => G.ir("mapa"));
 } };
