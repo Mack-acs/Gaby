@@ -124,6 +124,7 @@ const INSIGNIAS = {
   regalos: { n: "Repartidora navideña", i: "gift", d: "Repartiste todos los regalos de la noche." },
   ramo: { n: "Florista cósmica", i: "flower", d: "Armaste un ramo y leíste todos sus mensajes." },
   secreto: { n: "Curiosa", i: "sparkle", d: "Encontraste el secreto escondido en el mapa.", h: "Pista: en el mapa, el título tiene más curiosidad de la que parece. Prueba tocarlo varias veces." },
+  cielo: { n: "Constelación propia", i: "star", d: "Uniste la constelación sin nombre y pediste un deseo." },
   completa: { n: "Lectura completa", i: "star", d: "Abriste los tres sobres de la predicción." }
 };
 // Cartas secretas del tarot: se desbloquean al ganar una insignia.
@@ -251,3 +252,20 @@ const CARTA_FINAL = [
   "Este regalo es un pequeño universo armado con lo que he notado que te gusta: el mar, los gatos, el morado, las cartas y el cielo.",
   "Ojalá 2027 te traiga buena luz, buenos planes y muchos gatos."
 ];
+
+// ---- Capítulo secreto "Una última cosa" (puedes editar estos textos) ----
+const CIELO = {
+  intro: "Antes de irte: el cielo guardó una constelación que todavía no tiene nombre. Únela tocando las estrellas que brillan, en orden.",
+  nombrada: "Nueva constelación descubierta. Solo se deja ver por quien sabe dónde mirar, y por quien se queda a mirar un rato.",
+  deseo: "Una estrella fugaz acaba de pasar. Pide un deseo. Lo que escribas se queda en tu teléfono; nadie más lo va a leer.",
+  respuesta: [
+    "Listo. Ya quedó en el cielo.",
+    "Yo también pedí uno. No te voy a decir cuál todavía.",
+    "Quizá algún día, con calma y sin prisa, nos los contamos."
+  ],
+  cierre: [
+    "Gracias por dejarme ser parte de tu diciembre.",
+    "Eres de las personas más bonitas que conozco, por fuera y por dentro, y quería que lo supieras de alguna forma bonita.",
+    "Lo que venga después, que sea con calma, con risa y con tiempo. Feliz Navidad, " + NOMBRE + "."
+  ]
+};

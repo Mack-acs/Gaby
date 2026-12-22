@@ -19,7 +19,7 @@ G.escenas.final = { titulo: "Predicción", montar(c) {
     '<p class="sub centro rev" style="--d:1.4s" id="f-guia">Abre los tres sobres.</p><div class="sobres rev" style="--d:1.6s" id="sobres"></div>' +
     '<div id="f-cierre" hidden><div class="tarjeta carta-f"><span class="kicker">' + ic("carta") + ' Un recado aparte</span>' + CARTA_FINAL.map((t, i) => '<p class="rev" style="--d:' + (0.8 + i * 1.1) + 's">' + t + "</p>").join("") + '<p class="firma-c rev" style="--d:' + (0.8 + CARTA_FINAL.length * 1.1) + 's">Feliz Navidad, ' + NOMBRE + ".</p></div>" + (FIRMA ? '<p class="sub centro">' + FIRMA + "</p>" : "") +
     '<p class="sub centro">Cuéntame qué planeta te salió y si estás de acuerdo.</p>' +
-    '<div class="centro"><button class="btn" id="f-comp">' + ic("share") + ' Compartir mi lectura</button><button class="btn sec" id="f-tj">' + ic("download") + ' Guardar mi tarjeta</button><button class="btn sec" id="f-vm">' + ic("compass") + ' Volver al mapa</button><button class="btn sec" id="f-rep">' + ic("sparkle") + " Ver la ceremonia otra vez</button></div></div></div>";
+    '<div class="centro"><button class="btn" id="f-cielo">' + ic("star") + ' Una última cosa</button></div><div class="centro"><button class="btn" id="f-comp">' + ic("share") + ' Compartir mi lectura</button><button class="btn sec" id="f-tj">' + ic("download") + ' Guardar mi tarjeta</button><button class="btn sec" id="f-vm">' + ic("compass") + ' Volver al mapa</button><button class="btn sec" id="f-rep">' + ic("sparkle") + " Ver la ceremonia otra vez</button></div></div></div>";
   let abiertos = 0, raf = 0, parts = [], relojes = [], fxc = null, fg = null, intro = null;
   const t = (f, ms) => { const q = setTimeout(f, ms); relojes.push(q); return q; };
   // ---- Fuegos artificiales en un lienzo que no bloquea los toques ----
@@ -74,6 +74,7 @@ G.escenas.final = { titulo: "Predicción", montar(c) {
     $("#sobres").appendChild(s);
   });
   $("#f-vm").addEventListener("click", () => G.ir("mapa"));
+  $("#f-cielo").addEventListener("click", () => G.ir("cielo"));
   // Tarjeta para guardar: una imagen con su planeta, su carta y su perfil.
   $("#f-tj").addEventListener("click", () => {
     const W = 900, H = 1200, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d");
