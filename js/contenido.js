@@ -260,12 +260,12 @@ const CIELO = {
   deseo: "Una estrella fugaz acaba de pasar. Pide un deseo. Lo que escribas se queda en tu teléfono; nadie más lo va a leer.",
   respuesta: [
     "Listo. Ya quedó en el cielo.",
-    "Yo también pedí uno. No te voy a decir cuál todavía.",
-    "Quizá algún día, con calma y sin prisa, nos los contamos."
+    "Yo también pedí uno, y con muchas ganas.",
+    "Pregúntame cuál fue cuando nos veamos. Te lo cuento."
   ],
   cierre: [
     "Gracias por dejarme ser parte de tu diciembre.",
     "Eres de las personas más bonitas que conozco, por fuera y por dentro, y quería que lo supieras de alguna forma bonita.",
-    "Lo que venga después, que sea con calma, con risa y con tiempo. Feliz Navidad, " + NOMBRE + "."
+    "Lo que venga después, que sea con risa y con muchos más planes juntos. Feliz Navidad, " + NOMBRE + "."
   ]
 };
