@@ -266,6 +266,6 @@ const CIELO = {
   cierre: [
     "Gracias por dejarme ser parte de tu diciembre.",
     "Eres de las personas más bonitas que conozco, por fuera y por dentro, y quería que lo supieras de alguna forma bonita.",
-    "Lo que venga después, que sea con risa y con muchos más planes juntos. Feliz Navidad, " + NOMBRE + "."
+    "Lo que venga después, que sea con risa y con muchos más planes juntas. Feliz Navidad, " + NOMBRE + "."
   ]
 };
